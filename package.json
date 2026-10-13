@@ -1,0 +1,24 @@
+{
+  "name": "tokenizer",
+  "version": "0.1.0",
+  "description": "42 Tokenizer - BEP-20 token deployed on BNB Smart Chain Testnet",
+  "private": true,
+  "license": "CC0-1.0",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run deployment/scripts/deploy.js --network localhost",
+    "deploy:testnet": "hardhat run deployment/scripts/deploy.js --network bscTestnet",
+    "verify:testnet": "hardhat verify --network bscTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.4.0"
+  }
+}

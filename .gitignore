@@ -1,3 +1,19 @@
+# Project
+subject/
+
+# Hardhat
+artifacts/
+cache/
+typechain-types/
+ignition/deployments/chain-31337/
+
+# Videos are not allowed in the repo (a link is fine)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+
 # Logs
 logs
 *.log
