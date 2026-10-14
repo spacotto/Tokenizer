@@ -54,7 +54,7 @@ describe("Tokenizer42 - Smart Contract Test Suite", function () {
       const Tokenizer42Factory = await ethers.getContractFactory("Tokenizer42");
       await expect(
         Tokenizer42Factory.deploy(ethers.ZeroAddress, 1_000_000n, 2_000_000n)
-      ).to.be.revertedWith("Tokenizer42: owner cannot be zero address");
+      ).to.be.revertedWithCustomError(Tokenizer42Factory, "OwnableInvalidOwner");
     });
   });
 

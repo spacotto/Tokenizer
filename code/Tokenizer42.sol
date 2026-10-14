@@ -51,8 +51,7 @@ contract Tokenizer42 is ERC20Capped, ERC20Pausable, Ownable {
         require(initialSupply <= maxCap, "Tokenizer42: initial supply exceeds cap");
 
         if (initialSupply > 0) {
-            // ERC20Capped internally enforces that _mint does not exceed cap()
-            ERC20Capped._mint(initialOwner, initialSupply * 10 ** decimals());
+            _mint(initialOwner, initialSupply * 10 ** decimals());
         }
     }
 
@@ -68,7 +67,7 @@ contract Tokenizer42 is ERC20Capped, ERC20Pausable, Ownable {
      */
     function mint(address to, uint256 amount) external onlyOwner {
         require(to != address(0), "Tokenizer42: cannot mint to zero address");
-        ERC20Capped._mint(to, amount);
+        _mint(to, amount);
         emit TokensMinted(to, amount);
     }
 

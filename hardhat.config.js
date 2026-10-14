@@ -23,7 +23,10 @@ module.exports = {
     bscTestnet: {
       url: BSC_TESTNET_RPC_URL || "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
       chainId: 97,
-      accounts: PRIVATE_KEY ? [PRIVATE_KEY] : [],
+      accounts:
+        PRIVATE_KEY && /^(0x)?[0-9a-fA-F]{64}$/.test(PRIVATE_KEY)
+          ? [PRIVATE_KEY.startsWith("0x") ? PRIVATE_KEY : `0x${PRIVATE_KEY}`]
+          : [],
     },
   },
   etherscan: {
