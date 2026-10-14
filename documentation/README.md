@@ -1,4 +1,4 @@
-# Token42 — Documentation
+# Tokenizer42 — Documentation
 
 Index of the project documentation. Start with the whitepaper, then follow the order below.
 

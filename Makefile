@@ -8,10 +8,11 @@ ENV_EXAMPLE	:= .env.example
 NETWORK		:= bscTestnet
 
 # Constructor arguments, needed to verify the contract on BscScan
-# Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=1000000]
+# Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=1000000] [CAP=2000000]
 ADDRESS		?=
 OWNER		?=
 SUPPLY		?= 1000000
+CAP		?= 2000000
 
 # ------------------------------------------------------------
 #  General Variables
@@ -142,11 +143,11 @@ deploy: check-env compile test
 
 verify: check-env
 	@if [ -z "$(ADDRESS)" ] || [ -z "$(OWNER)" ]; then \
-		$(ECHO) ">>> $(RED)Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=$(SUPPLY)]$(RESET)"; \
+		$(ECHO) ">>> $(RED)Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=$(SUPPLY)] [CAP=$(CAP)]$(RESET)"; \
 		exit 1; \
 	fi
 	@$(ECHO) ">>> $(YELLOW)Verifying $(ADDRESS) on $(NETWORK)...$(RESET)"
-	@$(NPM) run --silent verify:testnet -- $(ADDRESS) $(OWNER) $(SUPPLY)
+	@$(NPM) run --silent verify:testnet -- $(ADDRESS) $(OWNER) $(SUPPLY) $(CAP)
 	@$(ECHO) ">>> $(GREEN)Verification completed.$(RESET)"
 
 # ------------------------------------------------------------

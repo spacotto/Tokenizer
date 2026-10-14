@@ -1,25 +1,85 @@
-# Functions and usage
+# Functions and Usage Guide
 
-> TODO: complete once the contract is finalized.
+This document details the functions available in **Tokenizer42** (`TK42`) and provides instructions for interacting with the contract using BscScan and Web3 wallets.
 
-## Public BEP-20 functions
-| Function | Description |
-|---|---|
-| `name()`, `symbol()`, `decimals()` | Token metadata |
-| `totalSupply()` | Total number of tokens in existence |
-| `balanceOf(account)` | Balance of an address |
-| `transfer(to, amount)` | Send tokens from the caller |
-| `approve(spender, amount)` | Allow `spender` to spend the caller's tokens |
-| `allowance(owner, spender)` | Remaining amount `spender` may spend |
-| `transferFrom(from, to, amount)` | Spend an allowance |
+---
 
-## Owner-only functions
-See [security.md](security.md).
+## 1. Public BEP-20 Read Functions (State Inquiries)
 
-## Using the token from BscScan
-1. Open the contract page on BscScan Testnet → **Contract** tab.
-2. **Read Contract**: query balances, supply, owner.
-3. **Write Contract**: connect MetaMask, then call `transfer`, `approve`, …
+These functions do not modify the blockchain state, require no gas, and can be queried instantly by anyone:
 
-## Adding the token to MetaMask
-Import the token with the contract address; the ticker and decimals are filled automatically.
+| Function | Return Type | Description |
+|---|---|---|
+| `name()` | `string` | Returns the full token name (`"Tokenizer42"`). |
+| `symbol()` | `string` | Returns the token symbol (`"TK42"`). |
+| `decimals()` | `uint8` | Returns the number of decimals (`18`). |
+| `totalSupply()` | `uint256` | Returns the current circulating token supply in wei. |
+| `cap()` | `uint256` | Returns the immutable maximum supply ceiling ($2,000,000 \times 10^{18}$). |
+| `balanceOf(address account)` | `uint256` | Returns the token balance of `account`. |
+| `allowance(address owner, address spender)` | `uint256` | Returns the remaining amount `spender` is authorized to withdraw from `owner`. |
+| `owner()` | `address` | Returns the current administrative owner address. |
+| `paused()` | `bool` | Returns `true` if transfers are currently paused, `false` otherwise. |
+
+---
+
+## 2. Public BEP-20 Write Functions (State Modifications)
+
+These functions require a signed transaction and gas payment (tBNB):
+
+### `transfer(address to, uint256 amount) -> bool`
+Transfers `amount` tokens from the caller's balance to `to`.
+* **Reverts if:** Caller balance is lower than `amount`, `to` is zero address, or the contract is paused.
+* **Emits:** `Transfer(address indexed from, address indexed to, uint256 value)`.
+
+### `approve(address spender, uint256 amount) -> bool`
+Authorizes `spender` to withdraw up to `amount` tokens from caller's account via `transferFrom`.
+* **Reverts if:** `spender` is zero address.
+* **Emits:** `Approval(address indexed owner, address indexed spender, uint256 value)`.
+
+### `transferFrom(address from, address to, uint256 amount) -> bool`
+Spends `amount` tokens from `from` account to `to`, deducting from the caller's authorized allowance.
+* **Reverts if:** Exceeds allowance, `from` has insufficient balance, or contract is paused.
+
+---
+
+## 3. Privileged Functions (Owner Only)
+
+Restricted by the `onlyOwner` modifier:
+
+### `mint(address to, uint256 amount)`
+Creates new tokens and credits them to `to`.
+* **Constraints:** Can only be called by `owner()`. Total supply after minting cannot exceed `cap()`. Contract must not be paused.
+* **Emits:** `TokensMinted(address indexed to, uint256 amount)` and `Transfer(address(0), to, amount)`.
+
+### `pause()`
+Enters emergency stop state. Halts all token transfers and minting.
+
+### `unpause()`
+Restores normal token transfers and minting.
+
+### `transferOwnership(address newOwner)`
+Transfers administrative ownership to `newOwner` (e.g. to `MultiSig42`).
+
+---
+
+## 4. Interacting via BscScan Testnet
+
+Once verified on [BscScan Testnet](https://testnet.bscscan.com), you can interact directly via your browser:
+
+1. Navigate to the contract address page on BscScan Testnet.
+2. Click the **Contract** tab.
+3. **Read Contract:** Query public getters (`balanceOf`, `totalSupply`, `paused`, `cap`).
+4. **Write Contract:**
+   - Click **Connect to Web3** (connect MetaMask).
+   - Expand any write function (e.g., `transfer` or `approve`).
+   - Fill in parameters, click **Write**, and approve the transaction in MetaMask.
+
+---
+
+## 5. Adding the Token to MetaMask
+
+1. Open MetaMask and ensure the active network is **BNB Smart Chain Testnet**.
+2. Scroll to the bottom and click **Import tokens**.
+3. Paste the deployed contract address into **Token contract address**.
+4. The symbol (`TK42`) and decimals (`18`) will populate automatically.
+5. Click **Add custom token** -> **Import tokens**.
