@@ -4,7 +4,26 @@ This glossary explains foundational blockchain, Web3, and smart contract termino
 
 ---
 
+## Purpose of the Project
+
+The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
+
+1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **BEP-20 / ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
+2. **Mastering Smart Contract Lifecycle:** Taking a contract through every phase of real-world development:
+   - Writing verifiable code in **Solidity** with mathematical bounds and access control.
+   - Compiling, debugging, and running automated test suites locally using **Hardhat**.
+   - Deploying deterministically to a live public network (**BNB Smart Chain Testnet**) without financial risk.
+3. **Security, Ownership & Governance:** Understanding access control in decentralized environments:
+   - Implementing restricted privileges (`Ownable`, `Pausable`, and capped supply bounds).
+   - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
+4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**BscScan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
+
+---
+
 ## 1. Core Blockchain Concepts
+
+### Web3
+The evolution of the World Wide Web from read-only static websites (**Web 1.0**) and centralized, platform-owned user interactions (**Web 2.0**) to a decentralized, user-owned internet (**Web3**). In Web3, applications (DApps) run on decentralized networks, state is preserved on public blockchains, and identities and assets are authenticated directly by cryptographic key pairs rather than centralized corporate servers.
 
 ### Blockchain
 A decentralized, append-only distributed ledger replicated across a network of independent computers (nodes). Transactions are grouped into cryptographically linked "blocks", ensuring that once data is confirmed, it cannot be altered without rewriting all subsequent blocks.

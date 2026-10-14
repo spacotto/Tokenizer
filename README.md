@@ -2,9 +2,25 @@
 
 > **Build your own token** — a 42 × BNB Chain Web3 project.
 
-This repository contains **Token42** *(placeholder name)*, a fungible token following the
+This repository contains **Tokenizer42** (`TK42`), a fungible token following the
 **BEP-20** standard, deployed on the **BNB Smart Chain Testnet**. It includes the smart
-contract source, the tooling to deploy it, and the documentation needed to use it.
+contract source, the tooling to deploy and verify it, and comprehensive documentation.
+
+---
+
+## Purpose of the Project
+
+The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
+
+1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **BEP-20 / ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
+2. **Mastering Smart Contract Lifecycle:** Taking a contract through every phase of real-world development:
+   - Writing verifiable code in **Solidity** with mathematical bounds and access control.
+   - Compiling, debugging, and running automated test suites locally using **Hardhat**.
+   - Deploying deterministically to a live public network (**BNB Smart Chain Testnet**) without financial risk.
+3. **Security, Ownership & Governance:** Understanding access control in decentralized environments:
+   - Implementing restricted privileges (`Ownable`, `Pausable`, and capped supply bounds).
+   - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
+4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**BscScan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
 
 ---
 
@@ -12,8 +28,8 @@ contract source, the tooling to deploy it, and the documentation needed to use i
 
 | Field            | Value                                                 |
 |------------------|-------------------------------------------------------|
-| Token name       | Token42 *(placeholder)*                               |
-| Ticker           | TK42 *(placeholder)*                                  |
+| Token name       | Tokenizer42                                           |
+| Ticker           | TK42                                                  |
 | Standard         | BEP-20 (ERC-20 compatible)                            |
 | Network          | BNB Smart Chain **Testnet** (chainId `97`)            |
 | Contract address | `TBD`                                                 |
