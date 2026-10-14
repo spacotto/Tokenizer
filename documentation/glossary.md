@@ -1,0 +1,78 @@
+# Blockchain & Web3 Glossary
+
+This glossary explains foundational blockchain, Web3, and smart contract terminology used throughout this project. It is written from first principles for developers exploring these technologies for the first time.
+
+---
+
+## 1. Core Blockchain Concepts
+
+### Blockchain
+A decentralized, append-only distributed ledger replicated across a network of independent computers (nodes). Transactions are grouped into cryptographically linked "blocks", ensuring that once data is confirmed, it cannot be altered without rewriting all subsequent blocks.
+
+### EVM (Ethereum Virtual Machine)
+The distributed runtime environment that executes smart contract bytecode. Blockchains like Ethereum, BNB Smart Chain, Polygon, and Avalanche run the EVM, allowing the same Solidity code, tools, and libraries to function across all of them.
+
+### Node & RPC (Remote Procedure Call)
+* **Node:** A computer running the blockchain client software that stores a copy of the ledger and validates transactions.
+* **RPC Endpoint:** An HTTP/WebSocket interface allowing external applications (such as Hardhat or MetaMask) to communicate with a node to read blockchain state or broadcast signed transactions.
+
+### Gas, Gas Limit & Gas Price
+* **Gas:** The internal unit measuring the computational effort required to execute an operation or smart contract transaction.
+* **Gas Limit:** The maximum amount of gas a sender is willing to consume for a transaction.
+* **Gas Price:** The amount of native cryptocurrency (e.g., BNB or ETH) paid per unit of gas.
+
+---
+
+## 2. Accounts, Cryptography & Security
+
+### Private Key vs. Public Key vs. Address
+* **Private Key:** A secret 256-bit number that grants mathematical ownership and the ability to sign transactions. **Anyone with your private key has complete control of your funds.**
+* **Public Key:** Mathematically derived from the private key via elliptic curve cryptography (secp256k1).
+* **Address:** The last 20 bytes of the Keccak-256 hash of the public key, prefixed with `0x`. Acts as an account identifier on EVM chains.
+
+### Nonce
+An incrementing integer representing the total count of confirmed transactions sent from an account. The nonce prevents **replay attacks** (executing the exact same transaction twice) and guarantees transactions are processed in strict sequential order.
+
+### Wallet
+Software (e.g., MetaMask) or hardware that securely stores private keys, tracks account balances, and provides an interface to sign transactions and interact with decentralized applications.
+
+---
+
+## 3. Smart Contracts & Standards
+
+### Smart Contract
+An immutable program deployed to a blockchain address containing state variables and functions. Once deployed, its code cannot be changed, and its logic executes deterministically on the EVM whenever called.
+
+### BEP-20 / ERC-20 Standard
+A technical specification defining a standard interface for **fungible tokens** on EVM chains:
+* **Fungible:** Every unit is identical and interchangeable with any other unit (like 1 dollar or 1 euro).
+* **Standard Interface:** Mandates common methods (`totalSupply`, `balanceOf`, `transfer`, `approve`, `transferFrom`, `allowance`) and events (`Transfer`, `Approval`), allowing any wallet, exchange, or smart contract to interact with any compliant token without custom integration.
+
+### Minting & Burning
+* **Minting:** Creating new tokens and increasing `totalSupply`. In a capped token, minting is strictly constrained below a maximum limit.
+* **Burning:** Permanently taking tokens out of circulation (usually by sending them to a zero or burn address), decreasing `totalSupply`.
+
+### Allowance & Two-Step Transfer Pattern
+Because smart contracts cannot automatically withdraw tokens from a user's wallet:
+1. **`approve(spender, amount)`:** The token holder grants permission to a spender address (often another smart contract) to withdraw up to `amount` tokens.
+2. **`transferFrom(owner, recipient, amount)`:** The authorized spender executes the withdrawal on behalf of the owner within the granted allowance.
+
+---
+
+## 4. Networks & Tooling
+
+### Mainnet vs. Testnet
+* **Mainnet:** The production blockchain network where transactions carry real monetary value and state changes are permanent.
+* **Testnet:** An identical parallel testing network (e.g., BNB Smart Chain Testnet) intended for developers. It simulates real network conditions, block production, and gas, but uses free test tokens without real-world economic value.
+
+### Faucet
+A developer service that dispenses free testnet cryptocurrency (such as test BNB / tBNB) used exclusively to pay gas fees during development and testing on testnets.
+
+### Blockchain Explorer
+A web-based interface (e.g., BscScan, Etherscan) that allows anyone to inspect blocks, transactions, wallet addresses, token transfers, and verified smart contract source code in real time.
+
+### Hardhat
+A developer development environment for EVM software. It provides a local Ethereum network for automated testing, compilation, deployment scripting, and automated contract source verification plugins.
+
+### MultiSig (Multi-Signature)
+A smart contract wallet or access controller requiring $M$ out of $N$ authorized owners to sign and approve a transaction before it can be executed. This prevents single-point-of-failure vulnerabilities for critical administrative operations (such as token minting or pausing).

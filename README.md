@@ -80,7 +80,7 @@ DApps.
 | Tool | Why / why not |
 |---|---|
 | **Hardhat** ✅ | JavaScript-based compile/test/deploy workflow, local blockchain, built-in BscScan verification plugin, very well documented |
-| Foundry | Very fast, tests in Solidity — but less beginner-friendly and less known by evaluators |
+| Foundry | Very fast, tests in Solidity — but steeper learning curve and smaller plugin ecosystem |
 | Remix IDE | Great for quick experiments in the browser, but not reproducible or versionable as a project |
 | Truffle | Officially sunset by ConsenSys — not recommended for new projects |
 

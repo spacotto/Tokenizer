@@ -122,8 +122,8 @@ check-env:
 		$(ECHO) ">>> $(RED)$(ENV) not found. Run 'make env' and fill it in.$(RESET)"; \
 		exit 1; \
 	fi
-	@if ! grep -qE '^PRIVATE_KEY=.+' $(ENV); then \
-		$(ECHO) ">>> $(RED)PRIVATE_KEY is empty in $(ENV).$(RESET)"; \
+	@if ! grep -qE '^PRIVATE_KEY=[0-9a-fA-F]{64}' $(ENV); then \
+		$(ECHO) ">>> $(RED)PRIVATE_KEY is missing, placeholder, or invalid in $(ENV).$(RESET)"; \
 		exit 1; \
 	fi
 
