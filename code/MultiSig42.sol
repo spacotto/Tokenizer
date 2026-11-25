@@ -5,7 +5,7 @@ pragma solidity ^0.8.24;
  * @title MultiSig42
  * @notice M-of-N multi-signature wallet contract built as the governance bonus for 42 Tokenizer.
  * @dev Allows a set of owners to propose, confirm, and execute arbitrary transactions
- * once a defined confirmation threshold has been reached. Designed to own Tokenizer42,
+ * once a defined confirmation threshold has been reached. Designed to own Hecate42,
  * mandating consensus for privileged actions (such as minting and pausing).
  */
 contract MultiSig42 {

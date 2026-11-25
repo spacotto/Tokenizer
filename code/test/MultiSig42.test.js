@@ -18,16 +18,16 @@ describe("MultiSig42 - Bonus Governance Test Suite", function () {
     );
     await multiSig.waitForDeployment();
 
-    // 2. Deploy Tokenizer42 with initial owner as owner1
-    const Tokenizer42Factory = await ethers.getContractFactory("Tokenizer42");
-    tokenizer = await Tokenizer42Factory.deploy(
+    // 2. Deploy Hecate42 with initial owner as owner1
+    const Hecate42Factory = await ethers.getContractFactory("Hecate42");
+    tokenizer = await Hecate42Factory.deploy(
       owner1.address,
       1_000_000n,
       2_000_000n
     );
     await tokenizer.waitForDeployment();
 
-    // 3. Hand over ownership of Tokenizer42 to the MultiSig contract
+    // 3. Hand over ownership of Hecate42 to the MultiSig contract
     await tokenizer.transferOwnership(await multiSig.getAddress());
   });
 
@@ -44,7 +44,7 @@ describe("MultiSig42 - Bonus Governance Test Suite", function () {
       expect(await multiSig.isOwner(nonOwner.address)).to.be.false;
     });
 
-    it("should verify Tokenizer42 is now owned by MultiSig42", async function () {
+    it("should verify Hecate42 is now owned by MultiSig42", async function () {
       expect(await tokenizer.owner()).to.equal(await multiSig.getAddress());
     });
 
@@ -98,7 +98,7 @@ describe("MultiSig42 - Bonus Governance Test Suite", function () {
       ).to.be.revertedWith("MultiSig42: caller is not an owner");
     });
 
-    it("should require 2 confirmations before executing a mint on Tokenizer42", async function () {
+    it("should require 2 confirmations before executing a mint on Hecate42", async function () {
       const mintAmount = TO_WEI(50_000n);
       const data = tokenizer.interface.encodeFunctionData("mint", [
         owner3.address,
@@ -124,7 +124,7 @@ describe("MultiSig42 - Bonus Governance Test Suite", function () {
         .to.emit(multiSig, "ExecuteTransaction")
         .withArgs(owner1.address, 0);
 
-      // Verify execution effects on Tokenizer42
+      // Verify execution effects on Hecate42
       expect(await tokenizer.balanceOf(owner3.address)).to.equal(mintAmount);
       const tx = await multiSig.getTransaction(0);
       expect(tx.executed).to.be.true;

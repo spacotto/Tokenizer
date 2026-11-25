@@ -1,4 +1,4 @@
-// Deploys Tokenizer42 and optionally MultiSig42 to the configured network.
+// Deploys Hecate42 and optionally MultiSig42 to the configured network.
 // Usage:
 //   Local:   npm run deploy:local
 //   Testnet: npm run deploy:testnet
@@ -15,13 +15,13 @@ async function main() {
   console.log(` Deployer address: ${deployer.address}`);
   console.log("==================================================");
 
-  // 1. Deploy Tokenizer42
-  console.log("\n>>> Deploying Tokenizer42...");
-  const Tokenizer42 = await ethers.getContractFactory("Tokenizer42");
-  const token = await Tokenizer42.deploy(deployer.address, INITIAL_SUPPLY, MAX_CAP);
+  // 1. Deploy Hecate42
+  console.log("\n>>> Deploying Hecate42...");
+  const Hecate42 = await ethers.getContractFactory("Hecate42");
+  const token = await Hecate42.deploy(deployer.address, INITIAL_SUPPLY, MAX_CAP);
   await token.waitForDeployment();
   const tokenAddress = await token.getAddress();
-  console.log(`>>> Tokenizer42 deployed to: ${tokenAddress}`);
+  console.log(`>>> Hecate42 deployed to: ${tokenAddress}`);
 
   // 2. Deploy MultiSig42 (Bonus Governance)
   // For initial demonstration, deployer is configured as the initial owner with threshold 1.
@@ -36,7 +36,7 @@ async function main() {
   console.log("\n==================================================");
   console.log(" DEPLOYMENT SUMMARY");
   console.log("==================================================");
-  console.log(` Tokenizer42: ${tokenAddress}`);
+  console.log(` Hecate42:    ${tokenAddress}`);
   console.log(` MultiSig42:  ${multiSigAddress}`);
   console.log("\nTo verify on BscScan Testnet:");
   console.log(`  make verify ADDRESS=${tokenAddress} OWNER=${deployer.address} SUPPLY=${INITIAL_SUPPLY}`);

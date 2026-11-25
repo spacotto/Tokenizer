@@ -7,7 +7,7 @@ import {ERC20Pausable} from "@openzeppelin/contracts/token/ERC20/extensions/ERC2
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 /**
- * @title Tokenizer42
+ * @title Hecate42
  * @notice BEP-20 / ERC-20 compliant token built for the 42 x BNB Chain project.
  * @dev Features:
  *  - Capped maximum supply (strictly bounded against infinite inflation).
@@ -15,7 +15,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
  *  - Emergency pause mechanism allowing the owner to temporarily halt transfers.
  *  - Inherits battle-tested OpenZeppelin contracts to minimize vulnerability surface.
  */
-contract Tokenizer42 is ERC20Capped, ERC20Pausable, Ownable {
+contract Hecate42 is ERC20Capped, ERC20Pausable, Ownable {
 
     // =========================================================================
     //  EVENTS
@@ -33,7 +33,7 @@ contract Tokenizer42 is ERC20Capped, ERC20Pausable, Ownable {
     // =========================================================================
 
     /**
-     * @notice Initializes the Tokenizer42 token.
+     * @notice Initializes the Hecate42 token.
      * @param initialOwner The address designated as the contract owner (admin privileges).
      * @param initialSupply Whole token amount to mint immediately to the initial owner.
      * @param maxCap Whole token maximum supply cap that can ever exist.
@@ -43,12 +43,12 @@ contract Tokenizer42 is ERC20Capped, ERC20Pausable, Ownable {
         uint256 initialSupply,
         uint256 maxCap
     )
-        ERC20("Tokenizer42", "TK42")
+        ERC20("Hecate42", "H42")
         ERC20Capped(maxCap * 10 ** decimals())
         Ownable(initialOwner)
     {
-        require(initialOwner != address(0), "Tokenizer42: owner cannot be zero address");
-        require(initialSupply <= maxCap, "Tokenizer42: initial supply exceeds cap");
+        require(initialOwner != address(0), "Hecate42: owner cannot be zero address");
+        require(initialSupply <= maxCap, "Hecate42: initial supply exceeds cap");
 
         if (initialSupply > 0) {
             _mint(initialOwner, initialSupply * 10 ** decimals());
@@ -66,7 +66,7 @@ contract Tokenizer42 is ERC20Capped, ERC20Pausable, Ownable {
      * @param amount Number of tokens to mint (in wei / 10^-18 units).
      */
     function mint(address to, uint256 amount) external onlyOwner {
-        require(to != address(0), "Tokenizer42: cannot mint to zero address");
+        require(to != address(0), "Hecate42: cannot mint to zero address");
         _mint(to, amount);
         emit TokensMinted(to, amount);
     }

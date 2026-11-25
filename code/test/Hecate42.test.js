@@ -1,7 +1,7 @@
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
-describe("Tokenizer42 - Smart Contract Test Suite", function () {
+describe("Hecate42 - Smart Contract Test Suite", function () {
   let tokenizer;
   let owner, user1, user2, unauthorized;
 
@@ -13,8 +13,8 @@ describe("Tokenizer42 - Smart Contract Test Suite", function () {
   beforeEach(async function () {
     [owner, user1, user2, unauthorized] = await ethers.getSigners();
 
-    const Tokenizer42Factory = await ethers.getContractFactory("Tokenizer42");
-    tokenizer = await Tokenizer42Factory.deploy(
+    const Hecate42Factory = await ethers.getContractFactory("Hecate42");
+    tokenizer = await Hecate42Factory.deploy(
       owner.address,
       INITIAL_SUPPLY,
       MAX_CAP
@@ -23,9 +23,9 @@ describe("Tokenizer42 - Smart Contract Test Suite", function () {
   });
 
   describe("1. Deployment & Metadata", function () {
-    it("should set name containing '42' and symbol 'TK42'", async function () {
-      expect(await tokenizer.name()).to.equal("Tokenizer42");
-      expect(await tokenizer.symbol()).to.equal("TK42");
+    it("should set name containing '42' and symbol 'H42'", async function () {
+      expect(await tokenizer.name()).to.equal("Hecate42");
+      expect(await tokenizer.symbol()).to.equal("H42");
       expect(await tokenizer.name()).to.include("42");
     });
 
@@ -44,17 +44,17 @@ describe("Tokenizer42 - Smart Contract Test Suite", function () {
     });
 
     it("should revert deployment if initial supply exceeds cap", async function () {
-      const Tokenizer42Factory = await ethers.getContractFactory("Tokenizer42");
+      const Hecate42Factory = await ethers.getContractFactory("Hecate42");
       await expect(
-        Tokenizer42Factory.deploy(owner.address, 3_000_000n, 2_000_000n)
-      ).to.be.revertedWith("Tokenizer42: initial supply exceeds cap");
+        Hecate42Factory.deploy(owner.address, 3_000_000n, 2_000_000n)
+      ).to.be.revertedWith("Hecate42: initial supply exceeds cap");
     });
 
     it("should revert deployment if owner is zero address", async function () {
-      const Tokenizer42Factory = await ethers.getContractFactory("Tokenizer42");
+      const Hecate42Factory = await ethers.getContractFactory("Hecate42");
       await expect(
-        Tokenizer42Factory.deploy(ethers.ZeroAddress, 1_000_000n, 2_000_000n)
-      ).to.be.revertedWithCustomError(Tokenizer42Factory, "OwnableInvalidOwner");
+        Hecate42Factory.deploy(ethers.ZeroAddress, 1_000_000n, 2_000_000n)
+      ).to.be.revertedWithCustomError(Hecate42Factory, "OwnableInvalidOwner");
     });
   });
 
@@ -120,7 +120,7 @@ describe("Tokenizer42 - Smart Contract Test Suite", function () {
     it("should revert minting if attempting to mint to the zero address", async function () {
       await expect(
         tokenizer.mint(ethers.ZeroAddress, TO_WEI(100n))
-      ).to.be.revertedWith("Tokenizer42: cannot mint to zero address");
+      ).to.be.revertedWith("Hecate42: cannot mint to zero address");
     });
 
     it("should reject minting when total supply would exceed the max cap", async function () {
