@@ -1,6 +1,6 @@
 # Functions and Usage Guide
 
-This document details the functions available in **Hecate42** (`H42`) and provides instructions for interacting with the contract using BscScan and Web3 wallets.
+This document details the functions available in **Freya42** (`F42`) and provides instructions for interacting with the contract using BscScan and Web3 wallets.
 
 ---
 
@@ -10,8 +10,8 @@ These functions do not modify the blockchain state, require no gas, and can be q
 
 | Function | Return Type | Description |
 |---|---|---|
-| `name()` | `string` | Returns the full token name (`"Hecate42"`). |
-| `symbol()` | `string` | Returns the token symbol (`"H42"`). |
+| `name()` | `string` | Returns the full token name (`"Freya42"`). |
+| `symbol()` | `string` | Returns the token symbol (`"F42"`). |
 | `decimals()` | `uint8` | Returns the number of decimals (`18`). |
 | `totalSupply()` | `uint256` | Returns the current circulating token supply in wei. |
 | `cap()` | `uint256` | Returns the immutable maximum supply ceiling ($2,000,000 \times 10^{18}$). |
@@ -81,5 +81,5 @@ Once verified on [BscScan Testnet](https://testnet.bscscan.com), you can interac
 1. Open MetaMask and ensure the active network is **BNB Smart Chain Testnet**.
 2. Scroll to the bottom and click **Import tokens**.
 3. Paste the deployed contract address into **Token contract address**.
-4. The symbol (`H42`) and decimals (`18`) will populate automatically.
+4. The symbol (`F42`) and decimals (`18`) will populate automatically.
 5. Click **Add custom token** -> **Import tokens**.

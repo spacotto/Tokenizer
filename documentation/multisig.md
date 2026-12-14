@@ -62,18 +62,18 @@ stateDiagram-v2
 
 ---
 
-## 4. Governing Hecate42 via MultiSig
+## 4. Governing Freya42 via MultiSig
 
-When `Hecate42` ownership is assigned to `MultiSig42`:
+When `Freya42` ownership is assigned to `MultiSig42`:
 
 ### Example: Proposing a Mint
 1. An owner encodes the call to `mint(recipient, amount)`:
    ```javascript
-   const data = hecate42.interface.encodeFunctionData("mint", [recipientAddress, mintAmount]);
+   const data = freya42.interface.encodeFunctionData("mint", [recipientAddress, mintAmount]);
    ```
 2. The owner submits the proposal to MultiSig:
    ```javascript
-   await multiSig.submitTransaction(hecate42Address, 0, data);
+   await multiSig.submitTransaction(freya42Address, 0, data);
    ```
 3. Co-owners review the transaction index on BscScan and confirm:
    ```javascript
@@ -83,4 +83,4 @@ When `Hecate42` ownership is assigned to `MultiSig42`:
    ```javascript
    await multiSig.executeTransaction(txIndex);
    ```
-   `MultiSig42` calls `Hecate42.mint(...)` as the authorized contract owner.
+   `MultiSig42` calls `Freya42.mint(...)` as the authorized contract owner.

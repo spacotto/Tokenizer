@@ -2,7 +2,7 @@
 
 > **Build your own token** — a 42 × BNB Chain Web3 project.
 
-This repository contains **Hecate42** (`H42`), a fungible token following the
+This repository contains **Freya42** (`F42`), a fungible token following the
 **BEP-20** standard, deployed on the **BNB Smart Chain Testnet**. It includes the smart
 contract source, the tooling to deploy and verify it, and comprehensive documentation.
 
@@ -28,8 +28,8 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 
 | Field            | Value                                                 |
 |------------------|-------------------------------------------------------|
-| Token name       | Hecate42                                              |
-| Ticker           | H42                                                   |
+| Token name       | Freya42                                              |
+| Ticker           | F42                                                   |
 | Standard         | BEP-20 (ERC-20 compatible)                            |
 | Network          | BNB Smart Chain **Testnet** (chainId `97`)            |
 | Contract address | `TBD`                                                 |

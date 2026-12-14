@@ -1,6 +1,6 @@
 # Security Architecture: Ownership & Privileges
 
-This document outlines the security model, access control patterns, and operational boundaries implemented in **Hecate42**.
+This document outlines the security model, access control patterns, and operational boundaries implemented in **Freya42**.
 
 ---
 
@@ -36,8 +36,8 @@ The token uses OpenZeppelin's standard `Ownable` pattern:
 
 ## 3. Defense-in-Depth Supply Constraints
 
-In traditional naive ERC-20 implementations, an owner might have an unrestricted `mint()` function allowing infinite token creation. In **Hecate42**, mathematical guardrails exist at the contract level:
-* **Immutable Cap:** The maximum cap is set at contract creation (`2,000,000 H42`) and cannot be altered.
+In traditional naive ERC-20 implementations, an owner might have an unrestricted `mint()` function allowing infinite token creation. In **Freya42**, mathematical guardrails exist at the contract level:
+* **Immutable Cap:** The maximum cap is set at contract creation (`2,000,000 F42`) and cannot be altered.
 * **Underflow/Overflow Protection:** Handled natively by Solidity `^0.8.24` and OpenZeppelin's checked arithmetic.
 
 ---

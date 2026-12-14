@@ -1,4 +1,4 @@
-# Hecate42 — Documentation
+# Freya42 — Documentation
 
 Index of the project documentation. Start with the whitepaper, then follow the order below.
 

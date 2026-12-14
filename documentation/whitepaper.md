@@ -1,8 +1,8 @@
-# Hecate42 Whitepaper
+# Freya42 Whitepaper
 
 ## 1. Abstract & Vision
 
-**Hecate42** (`H42`) is a decentralized, standard-compliant digital asset built as an exploration of the Web3 ecosystem on the **BNB Smart Chain Testnet**. The project demonstrates the full smart contract lifecycle: engineering mathematical supply constraints, implementing strict ownership and privilege security, deploying to a public EVM network, and managing administrative operations through a decentralized multi-signature consensus mechanism.
+**Freya42** (`F42`) is a decentralized, standard-compliant digital asset built as an exploration of the Web3 ecosystem on the **BNB Smart Chain Testnet**. The project demonstrates the full smart contract lifecycle: engineering mathematical supply constraints, implementing strict ownership and privilege security, deploying to a public EVM network, and managing administrative operations through a decentralized multi-signature consensus mechanism.
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Parameter | Specification | Details |
 |---|---|---|
-| **Token Name** | `Hecate42` | Contains "42" as required by the project specifications |
-| **Ticker Symbol** | `H42` | 3-character identifier visible in wallets and explorers |
+| **Token Name** | `Freya42` | Contains "42" as required by the project specifications |
+| **Ticker Symbol** | `F42` | 3-character identifier visible in wallets and explorers |
 | **Standard** | BEP-20 | ERC-20 compatible fungible token standard on BSC |
 | **Decimals** | `18` | Standard EVM divisibility ($10^{18}$ wei units per token) |
-| **Initial Supply** | `1,000,000 H42` | Minted to the initial deployer upon contract creation |
-| **Maximum Hard Cap** | `2,000,000 H42` | Strictly enforced ceiling; no further tokens can ever be minted beyond this bound |
+| **Initial Supply** | `1,000,000 F42` | Minted to the initial deployer upon contract creation |
+| **Maximum Hard Cap** | `2,000,000 F42` | Strictly enforced ceiling; no further tokens can ever be minted beyond this bound |
 | **Blockchain** | BNB Smart Chain | EVM-compatible layer 1 network with low transaction fees |
 | **Network** | BSC Testnet (Chain ID `97`) | Developer testing network using free testnet BNB (tBNB) |
 | **Smart Contract Address** | `TBD` | Filled upon deployment |
@@ -26,7 +26,7 @@
 ## 3. Architecture & Supply Mechanics
 
 ### 3.1 Mathematical Supply Cap (`ERC20Capped`)
-To prevent unchecked dilution and arbitrary inflation, the token defines an immutable cap of **2,000,000 H42**:
+To prevent unchecked dilution and arbitrary inflation, the token defines an immutable cap of **2,000,000 F42**:
 * 1,000,000 tokens are minted at deployment.
 * An additional 1,000,000 tokens remain reserve capacity that can only be minted by authorized administrative action.
 * Any call attempting to exceed `cap()` triggers an `ERC20ExceededCap` revert at the EVM bytecode level.
