@@ -2,8 +2,6 @@
 
 This glossary explains foundational blockchain, Web3, and smart contract terminology used throughout this project. It is written from first principles for developers exploring these technologies for the first time.
 
----
-
 ## Purpose of the Project
 
 The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
@@ -18,9 +16,7 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
    - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
 4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**BscScan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
 
----
-
-## 1. Core Blockchain Concepts
+## Core Blockchain Concepts
 
 ### Web3
 The evolution of the World Wide Web from read-only static websites (**Web 1.0**) and centralized, platform-owned user interactions (**Web 2.0**) to a decentralized, user-owned internet (**Web3**). In Web3, applications (DApps) run on decentralized networks, state is preserved on public blockchains, and identities and assets are authenticated directly by cryptographic key pairs rather than centralized corporate servers.
@@ -40,9 +36,7 @@ The distributed runtime environment that executes smart contract bytecode. Block
 * **Gas Limit:** The maximum amount of gas a sender is willing to consume for a transaction.
 * **Gas Price:** The amount of native cryptocurrency (e.g., BNB or ETH) paid per unit of gas.
 
----
-
-## 2. Accounts, Cryptography & Security
+## Accounts, Cryptography & Security
 
 ### Private Key vs. Public Key vs. Address
 * **Private Key:** A secret 256-bit number that grants mathematical ownership and the ability to sign transactions. **Anyone with your private key has complete control of your funds.**
@@ -55,9 +49,7 @@ An incrementing integer representing the total count of confirmed transactions s
 ### Wallet
 Software (e.g., MetaMask) or hardware that securely stores private keys, tracks account balances, and provides an interface to sign transactions and interact with decentralized applications.
 
----
-
-## 3. Smart Contracts & Standards
+## Smart Contracts & Standards
 
 ### Smart Contract
 An immutable program deployed to a blockchain address containing state variables and functions. Once deployed, its code cannot be changed, and its logic executes deterministically on the EVM whenever called.
@@ -76,9 +68,7 @@ Because smart contracts cannot automatically withdraw tokens from a user's walle
 1. **`approve(spender, amount)`:** The token holder grants permission to a spender address (often another smart contract) to withdraw up to `amount` tokens.
 2. **`transferFrom(owner, recipient, amount)`:** The authorized spender executes the withdrawal on behalf of the owner within the granted allowance.
 
----
-
-## 4. Networks & Tooling
+## Networks & Tooling
 
 ### Mainnet vs. Testnet
 * **Mainnet:** The production blockchain network where transactions carry real monetary value and state changes are permanent.
