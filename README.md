@@ -29,6 +29,7 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 | Standard         | BEP-20 (ERC-20 compatible)                            |
 | Network          | BNB Smart Chain **Testnet** (chainId `97`)            |
 | Contract address | `TBD`                                                 |
+| MultiSig address | `TBD`                                                 |
 | Explorer         | `https://testnet.bscscan.com/token/TBD`               |
 
 ## Repository layout
@@ -124,8 +125,9 @@ make help       # list all available commands
 Deployment to the testnet is described in [`documentation/deployment.md`](documentation/deployment.md):
 
 ```bash
-make deploy                                   # needs PRIVATE_KEY in .env and tBNB
-make verify ADDRESS=0x... OWNER=0x...         # publish source on BscScan
+make deploy                                   # needs PRIVATE_KEY & MULTISIG_OWNERS in .env and tBNB
+make verify ADDRESS=0x... OWNER=0x...         # publish Freya42 source on BscScan
+make verify-multisig ADDRESS=0x...            # publish MultiSig42 source on BscScan
 ```
 
 ## Documentation

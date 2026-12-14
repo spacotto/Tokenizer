@@ -1,4 +1,6 @@
-// Deploys Freya42 and optionally MultiSig42 to the configured network.
+// Deploys Freya42 and MultiSig42 to the configured network, then transfers
+// Freya42 ownership to MultiSig42 so privileged actions require quorum approval.
+//
 // Usage:
 //   Local:   npm run deploy:local
 //   Testnet: npm run deploy:testnet
@@ -7,15 +9,66 @@ const { ethers, network } = require("hardhat");
 const INITIAL_SUPPLY = 1_000_000n; // 1,000,000 tokens
 const MAX_CAP = 2_000_000n;        // 2,000,000 tokens hard cap
 
+function resolveMultiSigConfig(deployerAddress) {
+  const rawOwners = (process.env.MULTISIG_OWNERS || "").trim();
+
+  if (!rawOwners) {
+    console.warn(
+      "\n[!] MULTISIG_OWNERS is not set in .env — falling back to 1-of-1 with deployer address."
+    );
+    console.warn(
+      "    For testnet deployment, set MULTISIG_OWNERS (comma-separated) and MULTISIG_THRESHOLD in .env."
+    );
+    return { owners: [deployerAddress], threshold: 1 };
+  }
+
+  const owners = rawOwners
+    .split(",")
+    .map((addr) => addr.trim())
+    .filter(Boolean);
+
+  if (owners.length === 0) {
+    throw new Error("MULTISIG_OWNERS is empty after parsing.");
+  }
+
+  const seen = new Set();
+  for (const addr of owners) {
+    if (!ethers.isAddress(addr)) {
+      throw new Error(`Invalid address in MULTISIG_OWNERS: ${addr}`);
+    }
+    const normalized = addr.toLowerCase();
+    if (seen.has(normalized)) {
+      throw new Error(`Duplicate address in MULTISIG_OWNERS: ${addr}`);
+    }
+    seen.add(normalized);
+  }
+
+  const rawThreshold = (process.env.MULTISIG_THRESHOLD || "").trim();
+  const threshold = rawThreshold
+    ? Number.parseInt(rawThreshold, 10)
+    : Math.min(2, owners.length);
+
+  if (!Number.isInteger(threshold) || threshold < 1 || threshold > owners.length) {
+    throw new Error(
+      `Invalid MULTISIG_THRESHOLD (${rawThreshold}): must be an integer between 1 and ${owners.length}.`
+    );
+  }
+
+  return { owners, threshold };
+}
+
 async function main() {
   const [deployer] = await ethers.getSigners();
+  const { owners, threshold } = resolveMultiSigConfig(deployer.address);
 
   console.log("==================================================");
   console.log(` Network:          ${network.name} (Chain ID: ${network.config.chainId || "local"})`);
   console.log(` Deployer address: ${deployer.address}`);
+  console.log(` MultiSig owners:  ${owners.join(", ")}`);
+  console.log(` MultiSig quorum:  ${threshold} of ${owners.length}`);
   console.log("==================================================");
 
-  // 1. Deploy Freya42
+  // 1. Deploy Freya42 (initial supply minted to deployer)
   console.log("\n>>> Deploying Freya42...");
   const Freya42 = await ethers.getContractFactory("Freya42");
   const token = await Freya42.deploy(deployer.address, INITIAL_SUPPLY, MAX_CAP);
@@ -24,22 +77,32 @@ async function main() {
   console.log(`>>> Freya42 deployed to: ${tokenAddress}`);
 
   // 2. Deploy MultiSig42 (Bonus Governance)
-  // For initial demonstration, deployer is configured as the initial owner with threshold 1.
-  // Additional signers can be added or initialized.
   console.log("\n>>> Deploying MultiSig42 (Bonus)...");
   const MultiSig42 = await ethers.getContractFactory("MultiSig42");
-  const multiSig = await MultiSig42.deploy([deployer.address], 1);
+  const multiSig = await MultiSig42.deploy(owners, threshold);
   await multiSig.waitForDeployment();
   const multiSigAddress = await multiSig.getAddress();
-  console.log(`>>> MultiSig42 deployed to:  ${multiSigAddress}`);
+  console.log(`>>> MultiSig42 deployed to: ${multiSigAddress}`);
+
+  // 3. Transfer Freya42 ownership to MultiSig42
+  console.log("\n>>> Transferring Freya42 ownership to MultiSig42...");
+  const transferTx = await token.transferOwnership(multiSigAddress);
+  await transferTx.wait();
+  const currentOwner = await token.owner();
+  console.log(`>>> Freya42 owner is now: ${currentOwner}`);
 
   console.log("\n==================================================");
   console.log(" DEPLOYMENT SUMMARY");
   console.log("==================================================");
-  console.log(` Freya42:     ${tokenAddress}`);
-  console.log(` MultiSig42:  ${multiSigAddress}`);
+  console.log(` Freya42:        ${tokenAddress}`);
+  console.log(` MultiSig42:     ${multiSigAddress}`);
+  console.log(` Freya42 owner:  ${currentOwner}`);
+  console.log(` Quorum:         ${threshold} of ${owners.length}`);
   console.log("\nTo verify on BscScan Testnet:");
-  console.log(`  make verify ADDRESS=${tokenAddress} OWNER=${deployer.address} SUPPLY=${INITIAL_SUPPLY}`);
+  console.log(
+    `  make verify ADDRESS=${tokenAddress} OWNER=${deployer.address} SUPPLY=${INITIAL_SUPPLY} CAP=${MAX_CAP}`
+  );
+  console.log(`  make verify-multisig ADDRESS=${multiSigAddress}`);
   console.log("==================================================\n");
 }
 

@@ -42,7 +42,7 @@ WHITE    := $(shell printf '\033[1;97m')
 #  RULES
 # ============================================================
 
-.PHONY: all install env compile test test-cov node deploy-local deploy verify check-env clean fclean re help
+.PHONY: all install env compile test test-cov node deploy-local deploy verify verify-multisig check-env clean fclean re help
 
 # ------------------------------------------------------------
 #  all — Default target: install, compile and test
@@ -123,7 +123,7 @@ check-env:
 		$(ECHO) ">>> $(RED)$(ENV) not found. Run 'make env' and fill it in.$(RESET)"; \
 		exit 1; \
 	fi
-	@if ! grep -qE '^PRIVATE_KEY=[0-9a-fA-F]{64}' $(ENV); then \
+	@if ! grep -qE '^PRIVATE_KEY=(0x)?[0-9a-fA-F]{64}' $(ENV); then \
 		$(ECHO) ">>> $(RED)PRIVATE_KEY is missing, placeholder, or invalid in $(ENV).$(RESET)"; \
 		exit 1; \
 	fi
@@ -149,6 +149,19 @@ verify: check-env
 	@$(ECHO) ">>> $(YELLOW)Verifying $(ADDRESS) on $(NETWORK)...$(RESET)"
 	@$(NPM) run --silent verify:testnet -- $(ADDRESS) $(OWNER) $(SUPPLY) $(CAP)
 	@$(ECHO) ">>> $(GREEN)Verification completed.$(RESET)"
+
+# ------------------------------------------------------------
+#  verify-multisig — Verify MultiSig42 on BscScan Testnet
+# ------------------------------------------------------------
+
+verify-multisig: check-env
+	@if [ -z "$(ADDRESS)" ]; then \
+		$(ECHO) ">>> $(RED)Usage: make verify-multisig ADDRESS=0x...$(RESET)"; \
+		exit 1; \
+	fi
+	@$(ECHO) ">>> $(YELLOW)Verifying MultiSig42 ($(ADDRESS)) on $(NETWORK)...$(RESET)"
+	@$(NPX) hardhat verify --network $(NETWORK) --constructor-args deployment/scripts/multisig-args.js $(ADDRESS)
+	@$(ECHO) ">>> $(GREEN)MultiSig42 verification completed.$(RESET)"
 
 # ------------------------------------------------------------
 #  clean — Remove Hardhat build artifacts
@@ -192,7 +205,8 @@ help:
 	@$(ECHO) "     $(CYAN)node$(RESET)           Start a local Hardhat blockchain"
 	@$(ECHO) "     $(CYAN)deploy-local$(RESET)   Deploy to the local node (needs 'make node')"
 	@$(ECHO) "     $(CYAN)deploy$(RESET)         Check .env, compile, test, deploy to BSC Testnet"
-	@$(ECHO) "     $(CYAN)verify$(RESET)         Verify on BscScan: ADDRESS=0x... OWNER=0x... [SUPPLY=n]"
+	@$(ECHO) "     $(CYAN)verify$(RESET)         Verify Freya42 on BscScan: ADDRESS=0x... OWNER=0x... [SUPPLY=n] [CAP=n]"
+	@$(ECHO) "     $(CYAN)verify-multisig$(RESET) Verify MultiSig42 on BscScan: ADDRESS=0x... (uses MULTISIG_* in .env)"
 	@$(ECHO) "     $(CYAN)clean$(RESET)          Remove build artifacts and coverage output"
 	@$(ECHO) "     $(CYAN)fclean$(RESET)         clean + remove node_modules (keeps .env)"
 	@$(ECHO) "     $(CYAN)re$(RESET)             Full clean and rebuild"
