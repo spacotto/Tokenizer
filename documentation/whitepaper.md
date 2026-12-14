@@ -18,8 +18,8 @@
 | **Maximum Hard Cap** | `2,000,000 F42` | Strictly enforced ceiling; no further tokens can ever be minted beyond this bound |
 | **Blockchain** | Ethereum | Reference EVM layer 1 smart-contract network |
 | **Network** | Sepolia Testnet (Chain ID `11155111`) | Public developer testing network using free Sepolia ETH |
-| **Smart Contract Address** | `TBD` | Filled upon deployment |
-| **Explorer** | `https://eth-sepolia.blockscout.com` | Public open-source explorer for tracking balances, events, and verified code |
+| **Smart Contract Address** | `0x6D6B1BDa11c582aBD4097b3e74D5586a3EF4770f` | Deployed on Ethereum Sepolia (owned by `MultiSig42`: `0x53569570983cd064F77DC5D7A2E4C1a66157ed24`) |
+| **Explorer** | `https://eth-sepolia.blockscout.com/token/0x6D6B1BDa11c582aBD4097b3e74D5586a3EF4770f` | Public open-source explorer for tracking balances, events, and verified code |
 
 ---
 

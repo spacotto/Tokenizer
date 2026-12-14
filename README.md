@@ -28,9 +28,9 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 | Ticker           | F42                                                   |
 | Standard         | ERC-20                                                |
 | Network          | Ethereum **Sepolia Testnet** (chainId `11155111`)     |
-| Contract address | `TBD`                                                 |
-| MultiSig address | `TBD`                                                 |
-| Explorer         | `https://eth-sepolia.blockscout.com/token/TBD`        |
+| Contract address | `0x6D6B1BDa11c582aBD4097b3e74D5586a3EF4770f`          |
+| MultiSig address | `0x53569570983cd064F77DC5D7A2E4C1a66157ed24`          |
+| Explorer         | https://eth-sepolia.blockscout.com/token/0x6D6B1BDa11c582aBD4097b3e74D5586a3EF4770f |
 
 ## Repository layout
 
