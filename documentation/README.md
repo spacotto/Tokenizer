@@ -5,7 +5,7 @@ Index of the project documentation. Start with the whitepaper, then follow the o
 | # | Document | Content |
 |---|---|---|
 | 1 | [Whitepaper](whitepaper.md) | What the token represents, specification, distribution |
-| 2 | [Functions and usage](usage.md) | Available functions, using the token from BscScan and MetaMask |
+| 2 | [Functions and usage](usage.md) | Available functions, using the token from Sepolia Blockscout and MetaMask |
 | 3 | [Security](security.md) | Ownership, privileged functions, secrets management |
 | 4 | [Deployment](deployment.md) | Deploying and verifying the token on BNB Smart Chain Testnet |
 | 5 | [Multisig (bonus)](multisig.md) | Multisignature control of privileged actions |
