@@ -6,8 +6,6 @@ This repository contains **Freya42** (`F42`), a fungible token following the
 **BEP-20** standard, deployed on the **BNB Smart Chain Testnet**. It includes the smart
 contract source, the tooling to deploy and verify it, and comprehensive documentation.
 
----
-
 ## Purpose of the Project
 
 The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
@@ -22,8 +20,6 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
    - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
 4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**BscScan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
 
----
-
 ## Deployed contract
 
 | Field            | Value                                                 |
@@ -34,8 +30,6 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 | Network          | BNB Smart Chain **Testnet** (chainId `97`)            |
 | Contract address | `TBD`                                                 |
 | Explorer         | `https://testnet.bscscan.com/token/TBD`               |
-
----
 
 ## Repository layout
 
@@ -50,8 +44,6 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 ├── Makefile             # Shortcuts: make help
 └── .env.example         # Template for secrets (real .env is git-ignored)
 ```
-
----
 
 ## Choices and reasons
 
@@ -120,8 +112,6 @@ keeps our code focused on the project-specific logic.
   `.env` file (see `.env.example`).
 - Details are documented in [`documentation/`](documentation/README.md).
 
----
-
 ## Quick start
 
 Requirements: **Node.js ≥ 18**, **npm**, **make**.
@@ -137,8 +127,6 @@ Deployment to the testnet is described in [`documentation/deployment.md`](docume
 make deploy                                   # needs PRIVATE_KEY in .env and tBNB
 make verify ADDRESS=0x... OWNER=0x...         # publish source on BscScan
 ```
-
----
 
 ## Documentation
 
