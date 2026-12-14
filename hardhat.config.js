@@ -5,7 +5,7 @@ require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
 
 // Secrets are read from the environment (.env) and NEVER committed.
-const { PRIVATE_KEY, BSC_TESTNET_RPC_URL, BSCSCAN_API_KEY } = process.env;
+const { PRIVATE_KEY, SEPOLIA_RPC_URL } = process.env;
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
@@ -20,9 +20,9 @@ module.exports = {
     artifacts: "./artifacts",
   },
   networks: {
-    bscTestnet: {
-      url: BSC_TESTNET_RPC_URL || "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
-      chainId: 97,
+    sepolia: {
+      url: SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
+      chainId: 11155111,
       accounts:
         PRIVATE_KEY && /^(0x)?[0-9a-fA-F]{64}$/.test(PRIVATE_KEY)
           ? [PRIVATE_KEY.startsWith("0x") ? PRIVATE_KEY : `0x${PRIVATE_KEY}`]
@@ -30,7 +30,22 @@ module.exports = {
     },
   },
   etherscan: {
-    // BscScan uses the Etherscan-compatible verification API.
-    apiKey: BSCSCAN_API_KEY || "",
+    // Blockscout is open-source and requires no API key (Hardhat expects a non-empty placeholder).
+    apiKey: {
+      sepolia: "empty",
+    },
+    customChains: [
+      {
+        network: "sepolia",
+        chainId: 11155111,
+        urls: {
+          apiURL: "https://eth-sepolia.blockscout.com/api",
+          browserURL: "https://eth-sepolia.blockscout.com",
+        },
+      },
+    ],
+  },
+  sourcify: {
+    enabled: true,
   },
 };

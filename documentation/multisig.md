@@ -22,7 +22,7 @@ In decentralized systems, giving complete ownership of a token contract to a sin
 ```solidity
 struct Transaction {
     address destination;      // Target smart contract or recipient
-    uint256 value;            // Native cryptocurrency (BNB) attached
+    uint256 value;            // Native cryptocurrency (ETH) attached
     bytes data;               // ABI-encoded calldata for the call
     bool executed;            // True once the transaction has executed
     uint256 numConfirmations; // Count of valid confirmations received
@@ -75,7 +75,7 @@ When `Freya42` ownership is assigned to `MultiSig42`:
    ```javascript
    await multiSig.submitTransaction(freya42Address, 0, data);
    ```
-3. Co-owners review the transaction index on BscScan and confirm:
+3. Co-owners review the transaction index on Sepolia Etherscan and confirm:
    ```javascript
    await multiSig.connect(owner2).confirmTransaction(txIndex);
    ```

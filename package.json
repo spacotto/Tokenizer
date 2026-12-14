@@ -1,7 +1,7 @@
 {
   "name": "tokenizer",
   "version": "0.1.0",
-  "description": "42 Tokenizer - BEP-20 token deployed on BNB Smart Chain Testnet",
+  "description": "42 Tokenizer - ERC-20 token deployed on Ethereum Sepolia Testnet",
   "private": true,
   "license": "CC0-1.0",
   "scripts": {
@@ -10,8 +10,8 @@
     "coverage": "hardhat coverage",
     "node": "hardhat node",
     "deploy:local": "hardhat run deployment/scripts/deploy.js --network localhost",
-    "deploy:testnet": "hardhat run deployment/scripts/deploy.js --network bscTestnet",
-    "verify:testnet": "hardhat verify --network bscTestnet"
+    "deploy:testnet": "hardhat run deployment/scripts/deploy.js --network sepolia",
+    "verify:testnet": "hardhat verify --network sepolia"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",

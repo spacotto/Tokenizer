@@ -55,4 +55,4 @@ To eliminate the risk of a compromised private key:
 
 * **No Hardcoded Keys:** Neither private keys nor API keys are committed to the codebase.
 * **Environment Isolation:** Hardhat reads credentials dynamically from `.env`, which is strictly ignored via `.gitignore`.
-* **Disposable Wallets:** Deployments use a dedicated, isolated testnet account containing only faucet-funded test BNB.
+* **Disposable Wallets:** Deployments use a dedicated, isolated testnet account containing only faucet-funded Sepolia ETH.

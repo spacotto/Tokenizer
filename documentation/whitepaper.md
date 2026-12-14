@@ -2,7 +2,7 @@
 
 ## 1. Abstract & Vision
 
-**Freya42** (`F42`) is a decentralized, standard-compliant digital asset built as an exploration of the Web3 ecosystem on the **BNB Smart Chain Testnet**. The project demonstrates the full smart contract lifecycle: engineering mathematical supply constraints, implementing strict ownership and privilege security, deploying to a public EVM network, and managing administrative operations through a decentralized multi-signature consensus mechanism.
+**Freya42** (`F42`) is a decentralized, standard-compliant digital asset built as an exploration of the Web3 ecosystem on the **Ethereum Sepolia Testnet**. The project demonstrates the full smart contract lifecycle: engineering mathematical supply constraints, implementing strict ownership and privilege security, deploying to a public EVM network, and managing administrative operations through a decentralized multi-signature consensus mechanism.
 
 ---
 
@@ -12,14 +12,14 @@
 |---|---|---|
 | **Token Name** | `Freya42` | Contains "42" as required by the project specifications |
 | **Ticker Symbol** | `F42` | 3-character identifier visible in wallets and explorers |
-| **Standard** | BEP-20 | ERC-20 compatible fungible token standard on BSC |
+| **Standard** | ERC-20 | Canonical fungible token standard on Ethereum |
 | **Decimals** | `18` | Standard EVM divisibility ($10^{18}$ wei units per token) |
 | **Initial Supply** | `1,000,000 F42` | Minted to the initial deployer upon contract creation |
 | **Maximum Hard Cap** | `2,000,000 F42` | Strictly enforced ceiling; no further tokens can ever be minted beyond this bound |
-| **Blockchain** | BNB Smart Chain | EVM-compatible layer 1 network with low transaction fees |
-| **Network** | BSC Testnet (Chain ID `97`) | Developer testing network using free testnet BNB (tBNB) |
+| **Blockchain** | Ethereum | Reference EVM layer 1 smart-contract network |
+| **Network** | Sepolia Testnet (Chain ID `11155111`) | Public developer testing network using free Sepolia ETH |
 | **Smart Contract Address** | `TBD` | Filled upon deployment |
-| **Explorer** | `https://testnet.bscscan.com` | Public explorer for tracking balances, events, and verified code |
+| **Explorer** | `https://eth-sepolia.blockscout.com` | Public open-source explorer for tracking balances, events, and verified code |
 
 ---
 

@@ -1,10 +1,10 @@
 # Functions and Usage Guide
 
-This document details the functions available in **Freya42** (`F42`) and provides instructions for interacting with the contract using BscScan and Web3 wallets.
+This document details the functions available in **Freya42** (`F42`) and provides instructions for interacting with the contract using Sepolia Etherscan and Web3 wallets.
 
 ---
 
-## 1. Public BEP-20 Read Functions (State Inquiries)
+## 1. Public ERC-20 Read Functions (State Inquiries)
 
 These functions do not modify the blockchain state, require no gas, and can be queried instantly by anyone:
 
@@ -22,9 +22,9 @@ These functions do not modify the blockchain state, require no gas, and can be q
 
 ---
 
-## 2. Public BEP-20 Write Functions (State Modifications)
+## 2. Public ERC-20 Write Functions (State Modifications)
 
-These functions require a signed transaction and gas payment (tBNB):
+These functions require a signed transaction and gas payment (Sepolia ETH):
 
 ### `transfer(address to, uint256 amount) -> bool`
 Transfers `amount` tokens from the caller's balance to `to`.
@@ -62,11 +62,11 @@ Transfers administrative ownership to `newOwner` (e.g. to `MultiSig42`).
 
 ---
 
-## 4. Interacting via BscScan Testnet
+## 4. Interacting via Sepolia Blockscout
 
-Once verified on [BscScan Testnet](https://testnet.bscscan.com), you can interact directly via your browser:
+Once verified on [Sepolia Blockscout](https://eth-sepolia.blockscout.com), you can interact directly via your browser:
 
-1. Navigate to the contract address page on BscScan Testnet.
+1. Navigate to the contract address page on Sepolia Blockscout.
 2. Click the **Contract** tab.
 3. **Read Contract:** Query public getters (`balanceOf`, `totalSupply`, `paused`, `cap`).
 4. **Write Contract:**
@@ -78,7 +78,7 @@ Once verified on [BscScan Testnet](https://testnet.bscscan.com), you can interac
 
 ## 5. Adding the Token to MetaMask
 
-1. Open MetaMask and ensure the active network is **BNB Smart Chain Testnet**.
+1. Open MetaMask and ensure the active network is **Sepolia**.
 2. Scroll to the bottom and click **Import tokens**.
 3. Paste the deployed contract address into **Token contract address**.
 4. The symbol (`F42`) and decimals (`18`) will populate automatically.

@@ -1,36 +1,36 @@
 # Tokenizer
 
-> **Build your own token** — a 42 × BNB Chain Web3 project.
+> **Build your own token** — a 42 Web3 project.
 
 This repository contains **Freya42** (`F42`), a fungible token following the
-**BEP-20** standard, deployed on the **BNB Smart Chain Testnet**. It includes the smart
+**ERC-20** standard, deployed on the **Ethereum Sepolia Testnet**. It includes the smart
 contract source, the tooling to deploy and verify it, and comprehensive documentation.
 
 ## Purpose of the Project
 
 The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
 
-1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **BEP-20 / ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
+1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
 2. **Mastering Smart Contract Lifecycle:** Taking a contract through every phase of real-world development:
    - Writing verifiable code in **Solidity** with mathematical bounds and access control.
    - Compiling, debugging, and running automated test suites locally using **Hardhat**.
-   - Deploying deterministically to a live public network (**BNB Smart Chain Testnet**) without financial risk.
+   - Deploying deterministically to a live public network (**Ethereum Sepolia Testnet**) without financial risk.
 3. **Security, Ownership & Governance:** Understanding access control in decentralized environments:
    - Implementing restricted privileges (`Ownable`, `Pausable`, and capped supply bounds).
    - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
-4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**BscScan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
+4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**Sepolia Blockscout**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
 
 ## Deployed contract
 
 | Field            | Value                                                 |
 |------------------|-------------------------------------------------------|
-| Token name       | Freya42                                              |
+| Token name       | Freya42                                               |
 | Ticker           | F42                                                   |
-| Standard         | BEP-20 (ERC-20 compatible)                            |
-| Network          | BNB Smart Chain **Testnet** (chainId `97`)            |
+| Standard         | ERC-20                                                |
+| Network          | Ethereum **Sepolia Testnet** (chainId `11155111`)     |
 | Contract address | `TBD`                                                 |
 | MultiSig address | `TBD`                                                 |
-| Explorer         | `https://testnet.bscscan.com/token/TBD`               |
+| Explorer         | `https://eth-sepolia.blockscout.com/token/TBD`        |
 
 ## Repository layout
 
@@ -48,32 +48,31 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 
 ## Choices and reasons
 
-### 1. Blockchain platform — BNB Smart Chain (Testnet)
+### 1. Blockchain platform — Ethereum Sepolia (Testnet)
 
 The subject requires a public blockchain that supports token creation. The main candidates
 considered:
 
 | Platform | Token standard | Language | Pros | Cons |
 |---|---|---|---|---|
-| **BNB Smart Chain** | BEP-20 | Solidity | EVM-compatible, low fees, fast blocks, official testnet faucet, subject partner | More centralized validator set than Ethereum |
-| Ethereum (Sepolia) | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem | Testnet faucets often rate-limited |
+| **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
+| BNB Smart Chain (Testnet) | BEP-20 | Solidity | EVM-compatible, low fees, fast blocks | Official web faucet requires holding real mainnet BNB |
 | Polygon (Amoy) | ERC-20 | Solidity | EVM-compatible, cheap | Testnets have changed several times (Mumbai → Amoy) |
 | Solana (Devnet) | SPL Token | Rust (Anchor) | Very fast, cheap | Non-EVM: different account model and tooling, steeper learning curve |
 
-**Choice: BNB Smart Chain Testnet**, because:
-- The subject is a **partnership between 42 and BNB Chain**, and points to the BNB Chain faucet.
-- It is **EVM-compatible**: the same Solidity code, tools (Hardhat, MetaMask) and OpenZeppelin
-  libraries used on Ethereum work unchanged.
-- **Test BNB (tBNB) is free**, so no real money is ever involved, as required by the subject.
-- **BscScan Testnet** provides a public explorer with contract verification, where the token's
-  name, ticker and supply are visible.
+**Choice: Ethereum Sepolia Testnet**, because:
+- It is the **reference EVM testnet**: the exact Solidity code, Hardhat tooling, MetaMask wallet,
+  and OpenZeppelin libraries used in production Ethereum work natively out of the box.
+- **Sepolia ETH is free** via PoW / developer faucets with **no mainnet balance required**, so no
+  real money is ever involved, as required by the subject.
+- **Sepolia Etherscan** provides a public explorer with full contract verification, where the
+  token's name, ticker, supply, and MultiSig ownership are publicly visible and interactive.
 
-### 2. Token standard — BEP-20
+### 2. Token standard — ERC-20
 
-BEP-20 is the fungible-token standard of BNB Smart Chain. It is **interface-identical to
-ERC-20** (`totalSupply`, `balanceOf`, `transfer`, `approve`, `allowance`, `transferFrom` and the
-`Transfer` / `Approval` events), which guarantees compatibility with wallets, explorers and
-DApps.
+ERC-20 is the canonical fungible-token standard on Ethereum (`totalSupply`, `balanceOf`, `transfer`,
+`approve`, `allowance`, `transferFrom`, and the `Transfer` / `Approval` events), guaranteeing full
+compatibility with wallets, explorers, and DApps.
 
 ### 3. Programming language — Solidity
 
@@ -88,7 +87,7 @@ DApps.
 
 | Tool | Why / why not |
 |---|---|
-| **Hardhat** ✅ | JavaScript-based compile/test/deploy workflow, local blockchain, built-in BscScan verification plugin, very well documented |
+| **Hardhat** ✅ | JavaScript-based compile/test/deploy workflow, local blockchain, built-in Etherscan verification plugin, very well documented |
 | Foundry | Very fast, tests in Solidity — but steeper learning curve and smaller plugin ecosystem |
 | Remix IDE | Great for quick experiments in the browser, but not reproducible or versionable as a project |
 | Truffle | Officially sunset by ConsenSys — not recommended for new projects |
@@ -99,12 +98,12 @@ Instead of writing the ERC-20 logic from scratch, the token **inherits audited, 
 implementations** from OpenZeppelin (`ERC20`, `Ownable`). This reduces the attack surface and
 keeps our code focused on the project-specific logic.
 
-### 6. Wallet and explorer — MetaMask and BscScan Testnet
+### 6. Wallet and explorer — MetaMask and Sepolia Blockscout
 
-- **MetaMask**: standard browser wallet to hold tBNB, sign transactions and interact with the
-  token. A **dedicated testnet-only account** is used for deployment.
-- **BscScan Testnet**: displays the contract address, the network, the ticker and allows reading
-  and writing contract functions directly from the browser once the source is verified.
+- **MetaMask**: standard browser wallet to hold Sepolia ETH, sign transactions and interact with the
+  token. Dedicated **testnet-only accounts** are used for deployment and MultiSig signing.
+- **Sepolia Blockscout**: open-source public explorer that displays the contract address, network,
+  and ticker, and supports source verification and Read/Write interaction without requiring an API key.
 
 ### 7. Security choices
 
@@ -125,9 +124,9 @@ make help       # list all available commands
 Deployment to the testnet is described in [`documentation/deployment.md`](documentation/deployment.md):
 
 ```bash
-make deploy                                   # needs PRIVATE_KEY & MULTISIG_OWNERS in .env and tBNB
-make verify ADDRESS=0x... OWNER=0x...         # publish Freya42 source on BscScan
-make verify-multisig ADDRESS=0x...            # publish MultiSig42 source on BscScan
+make deploy                                   # needs PRIVATE_KEY & MULTISIG_OWNERS in .env and Sepolia ETH
+make verify ADDRESS=0x... OWNER=0x...         # publish Freya42 source on Sepolia Blockscout
+make verify-multisig ADDRESS=0x...            # publish MultiSig42 source on Sepolia Blockscout
 ```
 
 ## Documentation

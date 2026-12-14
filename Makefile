@@ -5,9 +5,9 @@
 SHELL		:= /bin/bash
 ENV		:= .env
 ENV_EXAMPLE	:= .env.example
-NETWORK		:= bscTestnet
+NETWORK		:= sepolia
 
-# Constructor arguments, needed to verify the contract on BscScan
+# Constructor arguments, needed to verify the contract on Etherscan
 # Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=1000000] [CAP=2000000]
 ADDRESS		?=
 OWNER		?=
@@ -67,7 +67,7 @@ env:
 	@if [ ! -f $(ENV) ]; then \
 		$(ECHO) ">>> $(YELLOW)Creating $(ENV) from $(ENV_EXAMPLE)...$(RESET)"; \
 		cp $(ENV_EXAMPLE) $(ENV); \
-		$(ECHO) ">>> $(GREEN)$(ENV) created. Fill in PRIVATE_KEY and BSCSCAN_API_KEY before deploying.$(RESET)"; \
+		$(ECHO) ">>> $(GREEN)$(ENV) created. Fill in PRIVATE_KEY and MULTISIG_OWNERS before deploying.$(RESET)"; \
 	fi
 
 # ------------------------------------------------------------
@@ -129,7 +129,7 @@ check-env:
 	fi
 
 # ------------------------------------------------------------
-#  deploy — Compile, test, then deploy to BNB Smart Chain Testnet
+#  deploy — Compile, test, then deploy to Ethereum Sepolia Testnet
 # ------------------------------------------------------------
 
 deploy: check-env compile test
@@ -138,7 +138,7 @@ deploy: check-env compile test
 	@$(ECHO) ">>> $(GREEN)Deployment completed. Add the address to README.md and documentation/.$(RESET)"
 
 # ------------------------------------------------------------
-#  verify — Verify the deployed contract on BscScan Testnet
+#  verify — Verify the deployed contract on Sepolia Etherscan
 # ------------------------------------------------------------
 
 verify: check-env
@@ -151,7 +151,7 @@ verify: check-env
 	@$(ECHO) ">>> $(GREEN)Verification completed.$(RESET)"
 
 # ------------------------------------------------------------
-#  verify-multisig — Verify MultiSig42 on BscScan Testnet
+#  verify-multisig — Verify MultiSig42 on Sepolia Etherscan
 # ------------------------------------------------------------
 
 verify-multisig: check-env
@@ -204,9 +204,9 @@ help:
 	@$(ECHO) "     $(CYAN)test-cov$(RESET)       Run tests with Solidity coverage report"
 	@$(ECHO) "     $(CYAN)node$(RESET)           Start a local Hardhat blockchain"
 	@$(ECHO) "     $(CYAN)deploy-local$(RESET)   Deploy to the local node (needs 'make node')"
-	@$(ECHO) "     $(CYAN)deploy$(RESET)         Check .env, compile, test, deploy to BSC Testnet"
-	@$(ECHO) "     $(CYAN)verify$(RESET)         Verify Freya42 on BscScan: ADDRESS=0x... OWNER=0x... [SUPPLY=n] [CAP=n]"
-	@$(ECHO) "     $(CYAN)verify-multisig$(RESET) Verify MultiSig42 on BscScan: ADDRESS=0x... (uses MULTISIG_* in .env)"
+	@$(ECHO) "     $(CYAN)deploy$(RESET)         Check .env, compile, test, deploy to Sepolia Testnet"
+	@$(ECHO) "     $(CYAN)verify$(RESET)         Verify Freya42 on Blockscout: ADDRESS=0x... OWNER=0x... [SUPPLY=n] [CAP=n]"
+	@$(ECHO) "     $(CYAN)verify-multisig$(RESET) Verify MultiSig42 on Blockscout: ADDRESS=0x... (uses MULTISIG_* in .env)"
 	@$(ECHO) "     $(CYAN)clean$(RESET)          Remove build artifacts and coverage output"
 	@$(ECHO) "     $(CYAN)fclean$(RESET)         clean + remove node_modules (keeps .env)"
 	@$(ECHO) "     $(CYAN)re$(RESET)             Full clean and rebuild"

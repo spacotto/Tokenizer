@@ -8,7 +8,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 /**
  * @title Freya42
- * @notice BEP-20 / ERC-20 compliant token built for the 42 x BNB Chain project.
+ * @notice ERC-20 compliant token built for the 42 Tokenizer project.
  * @dev Features:
  *  - Capped maximum supply (strictly bounded against infinite inflation).
  *  - Owner-restricted minting up to the cap limit.

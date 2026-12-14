@@ -32,7 +32,7 @@ contract MultiSig42 {
 
     struct Transaction {
         address destination; // Target contract or recipient address
-        uint256 value;       // Native coin value in wei (e.g. BNB)
+        uint256 value;       // Native coin value in wei (e.g. ETH)
         bytes data;          // Calldata payload (e.g., encoded ABI call)
         bool executed;       // Execution status flag
         uint256 numConfirmations; // Current number of valid confirmations
@@ -105,7 +105,7 @@ contract MultiSig42 {
         numConfirmationsRequired = _numConfirmationsRequired;
     }
 
-    /// @notice Allows the contract to receive native currency (BNB).
+    /// @notice Allows the contract to receive native currency (ETH).
     receive() external payable {
         emit Deposit(msg.sender, msg.value, address(this).balance);
     }

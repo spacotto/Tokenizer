@@ -6,15 +6,15 @@ This glossary explains foundational blockchain, Web3, and smart contract termino
 
 The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
 
-1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **BEP-20 / ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
+1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
 2. **Mastering Smart Contract Lifecycle:** Taking a contract through every phase of real-world development:
    - Writing verifiable code in **Solidity** with mathematical bounds and access control.
    - Compiling, debugging, and running automated test suites locally using **Hardhat**.
-   - Deploying deterministically to a live public network (**BNB Smart Chain Testnet**) without financial risk.
+   - Deploying deterministically to a live public network (**Ethereum Sepolia Testnet**) without financial risk.
 3. **Security, Ownership & Governance:** Understanding access control in decentralized environments:
    - Implementing restricted privileges (`Ownable`, `Pausable`, and capped supply bounds).
    - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
-4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**BscScan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
+4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**Sepolia Etherscan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
 
 ## Core Blockchain Concepts
 
@@ -72,10 +72,10 @@ Because smart contracts cannot automatically withdraw tokens from a user's walle
 
 ### Mainnet vs. Testnet
 * **Mainnet:** The production blockchain network where transactions carry real monetary value and state changes are permanent.
-* **Testnet:** An identical parallel testing network (e.g., BNB Smart Chain Testnet) intended for developers. It simulates real network conditions, block production, and gas, but uses free test tokens without real-world economic value.
+* **Testnet:** An identical parallel testing network (e.g., Ethereum Sepolia Testnet) intended for developers. It simulates real network conditions, block production, and gas, but uses free test tokens without real-world economic value.
 
 ### Faucet
-A developer service that dispenses free testnet cryptocurrency (such as test BNB / tBNB) used exclusively to pay gas fees during development and testing on testnets.
+A developer service that dispenses free testnet cryptocurrency (such as Sepolia ETH) used exclusively to pay gas fees during development and testing on testnets.
 
 ### Blockchain Explorer
 A web-based interface (e.g., BscScan, Etherscan) that allows anyone to inspect blocks, transactions, wallet addresses, token transfers, and verified smart contract source code in real time.

@@ -1,13 +1,22 @@
 # Deployment
 
-How to deploy the token to the **BNB Smart Chain Testnet** (chainId `97`).
+How to deploy the token to the **Ethereum Sepolia Testnet** (chainId `11155111`).
 The tooling lives in [`deployment/`](../deployment/) and is driven by Hardhat and the root `Makefile`.
 
 ## Prerequisites
 - Node.js ≥ 18, npm, make
-- A **dedicated testnet-only** MetaMask account (never a wallet holding real funds)
-- Test BNB from the [BNB Chain Faucet](https://www.bnbchain.org/en/testnet-faucet)
-- A BscScan / Etherscan API key (for source verification)
+- [MetaMask](https://metamask.com/) browser extension ([Chrome Web Store](https://chromewebstore.google.com/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn), official ID `nkbihfbeogaeaoehlefnkodbefgpgknn`) with **dedicated testnet-only** accounts (never a wallet holding real funds)
+- Free **Sepolia ETH** from a faucet (no mainnet balance required):
+  - [Sepolia PoW Faucet](https://sepolia-faucet.pk910.de) (browser-mined, no login required)
+  - [Google Cloud Web3 Sepolia Faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)
+- Source verification uses open-source **Sepolia Blockscout** (`https://eth-sepolia.blockscout.com`) — **no account or API key required**
+
+## Wallet Setup (MetaMask & Ethereum Sepolia)
+1. Install MetaMask from `https://metamask.com/` (verify the official publisher and extension ID `nkbihfbeogaeaoehlefnkodbefgpgknn` on Chrome/Brave) and create a fresh testnet-only wallet.
+2. Create **3 accounts** inside MetaMask (Account 1 = Deployer / Signer 1, Account 2 = Signer 2, Account 3 = Signer 3) for a 2-of-3 MultiSig, and note their `0x...` addresses.
+3. Enable **Sepolia** in MetaMask:
+   - Open **Networks** → toggle **Show test networks** on → select **Sepolia** (built into MetaMask, Chain ID `11155111`, Explorer `https://sepolia.etherscan.io`).
+4. Claim free **Sepolia ETH** for Account 1 using one of the faucets above. *(Tip: send a small amount of Sepolia ETH to Account 2 as well so it can sign MultiSig confirmations during evaluation.)*
 
 ## Steps
 1. Install and test:
@@ -17,8 +26,7 @@ The tooling lives in [`deployment/`](../deployment/) and is driven by Hardhat an
 2. Fill in `.env` (created from `.env.example`):
    ```
    PRIVATE_KEY=<testnet account private key>
-   BSC_TESTNET_RPC_URL=https://data-seed-prebsc-1-s1.bnbchain.org:8545
-   BSCSCAN_API_KEY=<api key>
+   SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
    MULTISIG_OWNERS=0xOwner1,0xOwner2,0xOwner3
    MULTISIG_THRESHOLD=2
    ```
@@ -26,7 +34,7 @@ The tooling lives in [`deployment/`](../deployment/) and is driven by Hardhat an
    ```bash
    make deploy
    ```
-4. Verify both contracts on BscScan using the printed addresses:
+4. Verify both contracts on Sepolia Blockscout using the printed addresses (no API key needed):
    ```bash
    make verify ADDRESS=<token address> OWNER=<deployer address>
    make verify-multisig ADDRESS=<multisig address>

@@ -98,7 +98,7 @@ async function main() {
   console.log(` MultiSig42:     ${multiSigAddress}`);
   console.log(` Freya42 owner:  ${currentOwner}`);
   console.log(` Quorum:         ${threshold} of ${owners.length}`);
-  console.log("\nTo verify on BscScan Testnet:");
+  console.log("\nTo verify on Sepolia Blockscout (no API key needed):");
   console.log(
     `  make verify ADDRESS=${tokenAddress} OWNER=${deployer.address} SUPPLY=${INITIAL_SUPPLY} CAP=${MAX_CAP}`
   );
