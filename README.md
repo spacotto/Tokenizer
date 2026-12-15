@@ -1,14 +1,10 @@
 # Tokenizer
 
-> **Build your own token** — a 42 Web3 project.
+This repository contains **Freya42** (`F42`), a fungible token following the **ERC-20** standard, deployed on the **Ethereum Sepolia Testnet**. It includes the smart contract source, the tooling to deploy and verify it, and comprehensive documentation.
 
-This repository contains **Freya42** (`F42`), a fungible token following the
-**ERC-20** standard, deployed on the **Ethereum Sepolia Testnet**. It includes the smart
-contract source, the tooling to deploy and verify it, and comprehensive documentation.
+## Description
 
-## Purpose of the Project
-
-The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralized Web3 development by engineering and deploying a production-grade digital asset:
+The primary goal of **Tokenizer** is to provide an end-to-end, practical introduction to decentralised Web3 development by engineering and deploying a production-grade digital asset:
 
 1. **Understanding Token Standards:** Demystifying how digital assets exist on the blockchain by implementing a standard **ERC-20** token with standard interfaces, decimals, balance management, and transfer event logs.
 2. **Mastering Smart Contract Lifecycle:** Taking a contract through every phase of real-world development:
@@ -19,6 +15,9 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
    - Implementing restricted privileges (`Ownable`, `Pausable`, and capped supply bounds).
    - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
 4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**Sepolia Blockscout**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
+
+>[!TIP]
+>In summary, **Tokenizer** is about **building, testing, deploying, and documenting our own cryptocurrency token** on a public blockchain **without spending real money**.
 
 ## Deployed contract
 
