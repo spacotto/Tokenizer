@@ -2,9 +2,7 @@
 
 This document details the functions available in **Freya42** (`F42`) and provides instructions for interacting with the contract using Sepolia Etherscan and Web3 wallets.
 
----
-
-## 1. Public ERC-20 Read Functions (State Inquiries)
+## Public ERC-20 Read Functions (State Inquiries)
 
 These functions do not modify the blockchain state, require no gas, and can be queried instantly by anyone:
 
@@ -20,9 +18,7 @@ These functions do not modify the blockchain state, require no gas, and can be q
 | `owner()` | `address` | Returns the current administrative owner address. |
 | `paused()` | `bool` | Returns `true` if transfers are currently paused, `false` otherwise. |
 
----
-
-## 2. Public ERC-20 Write Functions (State Modifications)
+## Public ERC-20 Write Functions (State Modifications)
 
 These functions require a signed transaction and gas payment (Sepolia ETH):
 
@@ -40,9 +36,7 @@ Authorizes `spender` to withdraw up to `amount` tokens from caller's account via
 Spends `amount` tokens from `from` account to `to`, deducting from the caller's authorized allowance.
 * **Reverts if:** Exceeds allowance, `from` has insufficient balance, or contract is paused.
 
----
-
-## 3. Privileged Functions (Owner Only)
+## Privileged Functions (Owner Only)
 
 Restricted by the `onlyOwner` modifier:
 
@@ -60,9 +54,7 @@ Restores normal token transfers and minting.
 ### `transferOwnership(address newOwner)`
 Transfers administrative ownership to `newOwner` (e.g. to `MultiSig42`).
 
----
-
-## 4. Interacting via Sepolia Blockscout
+## Interacting via Sepolia Blockscout
 
 Once verified on [Sepolia Blockscout](https://eth-sepolia.blockscout.com), you can interact directly via your browser:
 
@@ -74,9 +66,7 @@ Once verified on [Sepolia Blockscout](https://eth-sepolia.blockscout.com), you c
    - Expand any write function (e.g., `transfer` or `approve`).
    - Fill in parameters, click **Write**, and approve the transaction in MetaMask.
 
----
-
-## 5. Adding the Token to MetaMask
+## Adding the Token to MetaMask
 
 1. Open MetaMask and ensure the active network is **Sepolia**.
 2. Scroll to the bottom and click **Import tokens**.
