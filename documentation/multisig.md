@@ -2,9 +2,7 @@
 
 This document describes the design, architecture, and operation of **MultiSig42**, the multi-signature governance contract built in [`code/MultiSig42.sol`](../code/MultiSig42.sol).
 
----
-
-## 1. Overview & Motivation
+## Overview
 
 In decentralized systems, giving complete ownership of a token contract to a single Externally Owned Account (EOA) introduces a **Single Point of Failure (SPOF)**:
 * If the owner's private key is lost, contract administration is lost permanently.
@@ -14,9 +12,7 @@ In decentralized systems, giving complete ownership of a token contract to a sin
 * $N$ authorized owner addresses are registered.
 * Any transaction proposal requires at least $M$ distinct confirmations before it can be executed.
 
----
-
-## 2. MultiSig Architecture & Data Structures
+## MultiSig Architecture & Data Structures
 
 ### Transaction Struct
 ```solidity
@@ -35,9 +31,7 @@ struct Transaction {
 * `uint256 public numConfirmationsRequired`: The quorum threshold ($M$).
 * `mapping(uint256 => mapping(address => bool)) public isConfirmed`: Tracks which owners have confirmed which transaction proposals.
 
----
-
-## 3. Transaction Lifecycle
+## Transaction Lifecycle
 
 A MultiSig transaction goes through four distinct phases:
 
@@ -60,9 +54,7 @@ stateDiagram-v2
 4. **Execution (`executeTransaction`)**:
    Once `numConfirmations >= numConfirmationsRequired`, any authorized owner can trigger execution. The contract marks `executed = true` before dispatching the low-level `.call` to protect against reentrancy attacks.
 
----
-
-## 4. Governing Freya42 via MultiSig
+## Governing Freya42 via MultiSig
 
 When `Freya42` ownership is assigned to `MultiSig42`:
 
