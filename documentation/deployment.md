@@ -16,7 +16,10 @@ The tooling lives in [`deployment/`](../deployment/) and is driven by Hardhat an
 2. Create **3 accounts** inside MetaMask (Account 1 = Deployer / Signer 1, Account 2 = Signer 2, Account 3 = Signer 3) for a 2-of-3 MultiSig, and note their `0x...` addresses.
 3. Enable **Sepolia** in MetaMask:
    - Open **Networks** → toggle **Show test networks** on → select **Sepolia** (built into MetaMask, Chain ID `11155111`, Explorer `https://sepolia.etherscan.io`).
-4. Claim free **Sepolia ETH** for Account 1 using one of the faucets above. *(Tip: send a small amount of Sepolia ETH to Account 2 as well so it can sign MultiSig confirmations during evaluation.)*
+4. Claim free **Sepolia ETH** for Account 1 using one of the faucets above.
+
+>[!TIP]
+>Send a small amount of Sepolia ETH to Account 2 as well so it can sign MultiSig confirmations during evaluation.
 
 ## Steps
 1. Install and test:
