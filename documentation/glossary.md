@@ -54,6 +54,11 @@ Software (e.g., MetaMask) or hardware that securely stores private keys, tracks 
 ### Smart Contract
 An immutable program deployed to a blockchain address containing state variables and functions. Once deployed, its code cannot be changed, and its logic executes deterministically on the EVM whenever called.
 
+### Token (vs. Native Coin)
+A digital asset created *on top of* an existing blockchain via a smart contract, rather than being built into the blockchain protocol itself.
+* **Native Coin (e.g., ETH):** Native to the blockchain protocol and required to pay transaction gas fees.
+* **Token (e.g., Freya42 / `F42`):** Implemented as a smart contract that maintains a tamper-proof ledger mapping wallet addresses to balances (`address => uint256`), along with rules governing transfers, supply limits, and permissions.
+
 ### BEP-20 / ERC-20 Standard
 A technical specification defining a standard interface for **fungible tokens** on EVM chains:
 * **Fungible:** Every unit is identical and interchangeable with any other unit (like 1 dollar or 1 euro).
