@@ -45,9 +45,9 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 └── .env.example         # Template for secrets (real .env is git-ignored)
 ```
 
-## Choices and reasons
+## Technical Stack & Design Choices
 
-### 1. Blockchain platform — Ethereum Sepolia (Testnet)
+### Blockchain platform: Ethereum Sepolia (Testnet)
 
 The subject requires a public blockchain that supports token creation. The main candidates
 considered:
@@ -67,13 +67,13 @@ considered:
 - **Sepolia Etherscan** provides a public explorer with full contract verification, where the
   token's name, ticker, supply, and MultiSig ownership are publicly visible and interactive.
 
-### 2. Token standard — ERC-20
+### Token standard: ERC-20
 
 ERC-20 is the canonical fungible-token standard on Ethereum (`totalSupply`, `balanceOf`, `transfer`,
 `approve`, `allowance`, `transferFrom`, and the `Transfer` / `Approval` events), guaranteeing full
 compatibility with wallets, explorers, and DApps.
 
-### 3. Programming language — Solidity
+### Programming language: Solidity
 
 - **Solidity** is the native smart-contract language of EVM chains and the most documented and
   audited one.
@@ -82,7 +82,7 @@ compatibility with wallets, explorers, and DApps.
 - Alternative considered: **Vyper** (Python-like, simpler, but a much smaller ecosystem and no
   OpenZeppelin library).
 
-### 4. Development framework — Hardhat
+### Development framework: Hardhat
 
 | Tool | Why / why not |
 |---|---|
@@ -91,27 +91,27 @@ compatibility with wallets, explorers, and DApps.
 | Remix IDE | Great for quick experiments in the browser, but not reproducible or versionable as a project |
 | Truffle | Officially sunset by ConsenSys — not recommended for new projects |
 
-### 5. Contract library — OpenZeppelin Contracts
+### Contract library: OpenZeppelin Contracts
 
 Instead of writing the ERC-20 logic from scratch, the token **inherits audited, battle-tested
 implementations** from OpenZeppelin (`ERC20`, `Ownable`). This reduces the attack surface and
 keeps our code focused on the project-specific logic.
 
-### 6. Wallet and explorer — MetaMask and Sepolia Blockscout
+### Wallet and explorer: MetaMask and Sepolia Blockscout
 
 - **MetaMask**: standard browser wallet to hold Sepolia ETH, sign transactions and interact with the
   token. Dedicated **testnet-only accounts** are used for deployment and MultiSig signing.
 - **Sepolia Blockscout**: open-source public explorer that displays the contract address, network,
   and ticker, and supports source verification and Read/Write interaction without requiring an API key.
 
-### 7. Security choices
+### Security choices
 
 - **Ownership** via OpenZeppelin `Ownable`: privileged functions are restricted to the owner.
 - **No secrets in the repository**: the private key and API key are read from a git-ignored
   `.env` file (see `.env.example`).
 - Details are documented in [`documentation/`](documentation/README.md).
 
-## Quick start
+## Instructions
 
 Requirements: **Node.js ≥ 18**, **npm**, **make**.
 
@@ -128,12 +128,18 @@ make verify ADDRESS=0x... OWNER=0x...         # publish Freya42 source on Sepoli
 make verify-multisig ADDRESS=0x...            # publish MultiSig42 source on Sepolia Blockscout
 ```
 
-## Documentation
+## Resources
 
-Full documentation — what the token represents, available functions, ownership and
-privileges, and how to use the token from the explorer — is in
-[`documentation/README.md`](documentation/README.md).
+- A
+- B
+- C
 
-## License
+### AI Usage
 
-[CC0 1.0 Universal](LICENSE)
+Artificial Intelligence assistance tools were utilised throughout the project lifecycle in the following capacities:
+
+- Project research
+- Writing documentation and this README
+
+> [!NOTE]
+> All code, architecture designs, documentation, and configurations generated or refined with AI assistance were comprehensively audited, reviewed, verified, and tested by humans to guarantee correctness, maintainability, and full adherence to project guidelines and academic integrity standards.
