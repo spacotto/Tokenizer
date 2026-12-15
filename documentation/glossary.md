@@ -69,6 +69,10 @@ Technical specifications defining a common interface for **fungible tokens** on 
 * **Fungible:** Every unit is identical and interchangeable with any other unit (like 1 dollar or 1 euro).
 * **Standard Interface:** Mandates common methods (`totalSupply`, `balanceOf`, `transfer`, `approve`, `transferFrom`, `allowance`) and events (`Transfer`, `Approval`), allowing any wallet, exchange, or smart contract to interact with any compliant token without custom integration.
 
+### Wei & Decimals
+* **Wei:** The smallest indivisible unit of Ether ($1\text{ ETH} = 10^{18}\text{ wei}$), analogous to cents for a dollar.
+* **Decimals:** Because the EVM does not support floating-point arithmetic, all token balances are stored as `uint256` integers in base units. By convention, ERC-20 tokens (including **Freya42**) use `18` decimals, meaning `1 F42` is stored internally as $10^{18}$ base units and formatted back to human-readable form by wallets and explorers.
+
 ### Minting & Burning
 * **Minting:** Creating new tokens and increasing `totalSupply`. In a capped token, minting is strictly constrained below a maximum limit.
 * **Burning:** Permanently taking tokens out of circulation (usually by sending them to a zero or burn address), decreasing `totalSupply`.
