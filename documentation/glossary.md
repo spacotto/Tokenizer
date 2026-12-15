@@ -54,13 +54,18 @@ Software (e.g., MetaMask) or hardware that securely stores private keys, tracks 
 ### Smart Contract
 An immutable program deployed to a blockchain address containing state variables and functions. Once deployed, its code cannot be changed, and its logic executes deterministically on the EVM whenever called.
 
+### Cryptocurrency
+A digital or virtual currency secured by cryptography and tracked on a decentralized blockchain ledger rather than issued by a central bank. It is the umbrella term covering both **native coins** (like ETH or BTC) and **tokens** (like `F42`).
+
 ### Token (vs. Native Coin)
 A digital asset created *on top of* an existing blockchain via a smart contract, rather than being built into the blockchain protocol itself.
 * **Native Coin (e.g., ETH):** Native to the blockchain protocol and required to pay transaction gas fees.
 * **Token (e.g., Freya42 / `F42`):** Implemented as a smart contract that maintains a tamper-proof ledger mapping wallet addresses to balances (`address => uint256`), along with rules governing transfers, supply limits, and permissions.
 
-### BEP-20 / ERC-20 Standard
-A technical specification defining a standard interface for **fungible tokens** on EVM chains:
+### ERC-20 & BEP-20 Standards
+Technical specifications defining a common interface for **fungible tokens** on EVM chains:
+* **ERC-20 (Ethereum Request for Comment 20):** The canonical fungible token standard on Ethereum (used by **Freya42**).
+* **BEP-20 (BNB Evolution Proposal 20):** BNB Smart Chain's equivalent standard — extends ERC-20 and is fully compatible with it on the EVM.
 * **Fungible:** Every unit is identical and interchangeable with any other unit (like 1 dollar or 1 euro).
 * **Standard Interface:** Mandates common methods (`totalSupply`, `balanceOf`, `transfer`, `approve`, `transferFrom`, `allowance`) and events (`Transfer`, `Approval`), allowing any wallet, exchange, or smart contract to interact with any compliant token without custom integration.
 
