@@ -32,13 +32,14 @@ The token uses OpenZeppelin's standard `Ownable` pattern:
 
 In traditional naive ERC-20 implementations, an owner might have an unrestricted `mint()` function allowing infinite token creation. In **Freya42**, mathematical guardrails exist at the contract level:
 * **Immutable Cap:** The maximum cap is set at contract creation (`2,000,000 F42`) and cannot be altered.
+* **No Public or Admin `burn()`:** `Freya42` intentionally omits `ERC20Burnable` and exposes no `burn()` function. This minimizes attack surface, prevents accidental permanent loss by holders, guarantees the owner can never confiscate or destroy user balances, and ensures supply cannot be burned and re-minted under the cap.
 * **Underflow/Overflow Protection:** Handled natively by Solidity `^0.8.24` and OpenZeppelin's checked arithmetic.
 
 ## Multi-Signature Privilege Delegation (MultiSig42)
 
 To eliminate the risk of a compromised private key:
 * Control can be transferred to `MultiSig42`.
-* Once transferred, no single individual can unilaterally call `mint()` or `pause()`.
+* Once transferred, no single individual can unilaterally call `mint()`, `pause()`, `unpause()`, or `transferOwnership()`.
 * Every privileged action must be submitted as a proposal, confirmed by $M$ independent signer keys, and executed only when quorum is satisfied.
 
 ## Secrets Management & Environment Security
