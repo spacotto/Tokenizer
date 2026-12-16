@@ -54,7 +54,7 @@ considered:
 
 | | Platform | Token standard | Language | Pros | Cons |
 |:---|:---|:---|:---|:---|:---|
-| | **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
+| :o: | **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
 | ❌ | BNB Smart Chain (Testnet) | BEP-20 | Solidity | EVM-compatible, low fees, fast blocks | Official web faucet requires holding real mainnet BNB |
 | ❌ | Polygon (Amoy) | ERC-20 | Solidity | EVM-compatible, cheap | Testnets have changed several times (Mumbai → Amoy) |
 | ❌ | Solana (Devnet) | SPL Token | Rust (Anchor) | Very fast, cheap | Non-EVM: different account model and tooling, steeper learning curve |
