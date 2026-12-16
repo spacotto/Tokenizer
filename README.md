@@ -130,9 +130,15 @@ make verify-multisig ADDRESS=0x...            # publish MultiSig42 source on Sep
 
 ## Resources
 
-- A
-- B
-- C
+- **ERC-20 Token Standard (EIP-20)** — [eips.ethereum.org/EIPS/eip-20](https://eips.ethereum.org/EIPS/eip-20): Official Ethereum specification for fungible tokens.
+- **Solidity Documentation (v0.8.24)** — [docs.soliditylang.org](https://docs.soliditylang.org/en/v0.8.24/): Smart contract language reference and compiler guide.
+- **OpenZeppelin Contracts v5** — [docs.openzeppelin.com/contracts/5.x](https://docs.openzeppelin.com/contracts/5.x/): Audited base contracts (`ERC20`, `ERC20Capped`, `ERC20Pausable`, `Ownable`).
+- **Hardhat** — [hardhat.org/docs](https://hardhat.org/docs): Development environment for compiling, testing, deploying, and verifying smart contracts.
+- **Ethereum Networks (Sepolia)** — [ethereum.org/developers/docs/networks](https://ethereum.org/en/developers/docs/networks/#sepolia): Reference documentation on Ethereum testnets.
+- **Sepolia Blockscout** — [eth-sepolia.blockscout.com](https://eth-sepolia.blockscout.com/): Open-source block explorer used for contract source verification and interaction.
+- **MetaMask** — [metamask.io](https://metamask.io/): Browser Web3 wallet used to manage testnet accounts and sign transactions.
+- **Sepolia Testnet Faucets** — [Sepolia PoW Faucet](https://sepolia-faucet.pk910.de/) and [Google Cloud Web3 Sepolia Faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) for free test ETH.
+- **Project Documentation** — [`documentation/README.md`](documentation/README.md): Whitepaper, usage guide, security model, deployment steps, MultiSig guide, and glossary.
 
 ### AI Usage
 
