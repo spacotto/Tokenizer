@@ -52,12 +52,12 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 The subject requires a public blockchain that supports token creation. The main candidates
 considered:
 
-| Platform | Token standard | Language | Pros | Cons |
-|---|---|---|---|---|
-| **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
-| BNB Smart Chain (Testnet) | BEP-20 | Solidity | EVM-compatible, low fees, fast blocks | Official web faucet requires holding real mainnet BNB |
-| Polygon (Amoy) | ERC-20 | Solidity | EVM-compatible, cheap | Testnets have changed several times (Mumbai → Amoy) |
-| Solana (Devnet) | SPL Token | Rust (Anchor) | Very fast, cheap | Non-EVM: different account model and tooling, steeper learning curve |
+| | Platform | Token standard | Language | Pros | Cons |
+|:---|:---|:---|:---|:---|:---|
+| | **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
+| ❌ | BNB Smart Chain (Testnet) | BEP-20 | Solidity | EVM-compatible, low fees, fast blocks | Official web faucet requires holding real mainnet BNB |
+| ❌ | Polygon (Amoy) | ERC-20 | Solidity | EVM-compatible, cheap | Testnets have changed several times (Mumbai → Amoy) |
+| ❌ | Solana (Devnet) | SPL Token | Rust (Anchor) | Very fast, cheap | Non-EVM: different account model and tooling, steeper learning curve |
 
 **Choice: Ethereum Sepolia Testnet**, because:
 - It is the **reference EVM testnet**: the exact Solidity code, Hardhat tooling, MetaMask wallet,
