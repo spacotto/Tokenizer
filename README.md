@@ -84,12 +84,12 @@ compatibility with wallets, explorers, and DApps.
 
 ### Development framework: Hardhat
 
-| Tool | Why / why not |
-|---|---|
-| **Hardhat** ✅ | JavaScript-based compile/test/deploy workflow, local blockchain, built-in Etherscan verification plugin, very well documented |
-| Foundry | Very fast, tests in Solidity — but steeper learning curve and smaller plugin ecosystem |
-| Remix IDE | Great for quick experiments in the browser, but not reproducible or versionable as a project |
-| Truffle | Officially sunset by ConsenSys — not recommended for new projects |
+| | Tool | Why / why not |
+|:---|:---|:---|
+| :o: | **Hardhat** | JavaScript-based compile/test/deploy workflow, local blockchain, built-in Etherscan verification plugin, very well documented |
+| ❌ | Foundry | Very fast, tests in Solidity — but steeper learning curve and smaller plugin ecosystem |
+| ❌ | Remix IDE | Great for quick experiments in the browser, but not reproducible or versionable as a project |
+| ❌ | Truffle | Officially sunset by ConsenSys — not recommended for new projects |
 
 ### Contract library: OpenZeppelin Contracts
 
