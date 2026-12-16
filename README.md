@@ -37,7 +37,7 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 .
 ├── README.md            # This file: choices and reasons
 ├── code/                # Solidity smart contract(s) and their tests
-├── deployment/          # Deployment scripts and step-by-step guide
+├── deployment/          # Deployment and verification scripts
 ├── documentation/       # Whitepaper, usage guide, security model
 ├── hardhat.config.js    # Hardhat configuration (sources = code/)
 ├── package.json         # npm dependencies and scripts

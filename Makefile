@@ -160,7 +160,7 @@ verify-multisig: check-env
 		exit 1; \
 	fi
 	@$(ECHO) ">>> $(YELLOW)Verifying MultiSig42 ($(ADDRESS)) on $(NETWORK)...$(RESET)"
-	@$(NPX) hardhat verify --network $(NETWORK) --constructor-args deployment/scripts/multisig-args.js $(ADDRESS)
+	@$(NPX) hardhat verify --network $(NETWORK) --constructor-args deployment/multisig-args.js $(ADDRESS)
 	@$(ECHO) ">>> $(GREEN)MultiSig42 verification completed.$(RESET)"
 
 # ------------------------------------------------------------

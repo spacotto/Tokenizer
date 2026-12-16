@@ -1,5 +1,5 @@
 // Constructor arguments for verifying MultiSig42 on Sepolia Etherscan via Hardhat:
-//   npx hardhat verify --network sepolia --constructor-args deployment/scripts/multisig-args.js <ADDRESS>
+//   npx hardhat verify --network sepolia --constructor-args deployment/multisig-args.js <ADDRESS>
 require("dotenv").config();
 
 const rawOwners = (process.env.MULTISIG_OWNERS || "").trim();
