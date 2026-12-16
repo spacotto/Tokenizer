@@ -135,7 +135,7 @@ check-env:
 deploy: check-env compile test
 	@$(ECHO) ">>> $(YELLOW)Deploying to $(NETWORK)...$(RESET)"
 	@$(NPM) run --silent deploy:testnet
-	@$(ECHO) ">>> $(GREEN)Deployment completed. Add the address to README.md and documentation/.$(RESET)"
+	@$(ECHO) ">>> $(GREEN)Deployment completed.$(RESET)"
 
 # ------------------------------------------------------------
 #  verify — Verify the deployed contract on Sepolia Etherscan
