@@ -76,3 +76,27 @@ When `Freya42` ownership is assigned to `MultiSig42`:
    await multiSig.executeTransaction(txIndex);
    ```
    `MultiSig42` calls `Freya42.mint(...)` as the authorized contract owner.
+
+## Viewing MultiSig42 on the Explorer
+
+`Freya42` and `MultiSig42` are **two separate smart contracts deployed at two different addresses**. Opening `Freya42` on Sepolia Blockscout only shows `Freya42.sol` in its **Code** tab because `Freya42` does not embed `MultiSig42` — it simply assigns `MultiSig42` as its `owner`.
+
+To inspect `MultiSig42` on [Sepolia Blockscout](https://eth-sepolia.blockscout.com):
+
+1. **Find the MultiSig address** (two ways):
+   - Directly from the deployment summary or the root [`README.md`](../README.md).
+   - Or from the `Freya42` contract page: open **Contract** → **Read Contract** → call **`owner`** and click/copy the returned address.
+2. **Open the MultiSig contract page:**
+   ```
+   https://eth-sepolia.blockscout.com/address/<MultiSig42_address>
+   ```
+3. **Inspect the contract:**
+   - **Contract → Code**: view the verified `MultiSig42.sol` source code.
+   - **Contract → Read Contract**: inspect `getOwners` (authorized signers), `numConfirmationsRequired` (quorum threshold), `getTransactionCount`, and `getTransaction`.
+   - **Contract → Write Contract**: connect a signer wallet in MetaMask to call `submitTransaction`, `confirmTransaction`, `revokeConfirmation`, or `executeTransaction`.
+
+> [!NOTE]
+> Each contract must be verified separately on the explorer. If `MultiSig42.sol` does not appear under **Contract → Code**, run:
+> ```bash
+> make verify-multisig ADDRESS=<MultiSig42_address>
+> ```
