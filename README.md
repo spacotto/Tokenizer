@@ -54,7 +54,7 @@ considered:
 
 | | Platform | Token standard | Language | Pros | Cons |
 |:---|:---|:---|:---|:---|:---|
-| :o: | **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
+| ⭕ | **Ethereum (Sepolia)** | ERC-20 | Solidity / Vyper | Reference EVM chain, largest ecosystem, built-in MetaMask testnet, free faucets with no mainnet balance needed | Slightly slower block times than L2s/BSC |
 | ❌ | BNB Smart Chain (Testnet) | BEP-20 | Solidity | EVM-compatible, low fees, fast blocks | Official web faucet requires holding real mainnet BNB |
 | ❌ | Polygon (Amoy) | ERC-20 | Solidity | EVM-compatible, cheap | Testnets have changed several times (Mumbai → Amoy) |
 | ❌ | Solana (Devnet) | SPL Token | Rust (Anchor) | Very fast, cheap | Non-EVM: different account model and tooling, steeper learning curve |
@@ -86,7 +86,7 @@ compatibility with wallets, explorers, and DApps.
 
 | | Tool | Why / why not |
 |:---|:---|:---|
-| :o: | **Hardhat** | JavaScript-based compile/test/deploy workflow, local blockchain, built-in Etherscan verification plugin, very well documented |
+| ⭕ | **Hardhat** | JavaScript-based compile/test/deploy workflow, local blockchain, built-in Etherscan verification plugin, very well documented |
 | ❌ | Foundry | Very fast, tests in Solidity — but steeper learning curve and smaller plugin ecosystem |
 | ❌ | Remix IDE | Great for quick experiments in the browser, but not reproducible or versionable as a project |
 | ❌ | Truffle | Officially sunset by ConsenSys — not recommended for new projects |
