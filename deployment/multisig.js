@@ -170,12 +170,20 @@ function sleep(ms) {
 
 // EIP-7702 delegated EOAs (e.g. MetaMask Smart Accounts) only allow 1 in-flight tx at a time.
 // Behind load-balanced public RPCs, the next node can lag briefly after tx.wait() returns.
-async function sendWithRetry(sendFn, maxAttempts = 5, delayMs = 3000) {
+async function sendWithRetry(sendFn, maxAttempts = 8, delayMs = 4000) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       return await sendFn();
     } catch (err) {
-      const msg = (err.shortMessage || err.message || "").toLowerCase();
+      const msg = [
+        err.shortMessage,
+        err.message,
+        err.error && err.error.message,
+        err.info && err.info.error && err.info.error.message,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
       const isInFlight = msg.includes("in-flight transaction limit");
       if (!isInFlight || attempt === maxAttempts) throw err;
       console.log(`>>> RPC still sees previous tx in-flight; retrying in ${delayMs / 1000}s (${attempt}/${maxAttempts - 1})...`);
@@ -325,11 +333,14 @@ async function handlePropose(action, freya, multiSig, freyaAddr, multiSigAddr, o
     return;
   }
 
+  // Confirm with other owner signers before the proposer so a delegated (EIP-7702)
+  // account does not send two transactions back-to-back on a lagging public RPC.
   let confirmed = 0n;
-  const orderedSigners = [
-    proposer,
-    ...ownerSigners.filter((s) => s.address.toLowerCase() !== proposer.address.toLowerCase()),
-  ];
+  let lastSigner = proposer;
+  const otherSigners = ownerSigners.filter(
+    (s) => s.address.toLowerCase() !== proposer.address.toLowerCase()
+  );
+  const orderedSigners = [...otherSigners, proposer];
 
   for (const signer of orderedSigners) {
     if (confirmed >= required) break;
@@ -339,13 +350,17 @@ async function handlePropose(action, freya, multiSig, freyaAddr, multiSigAddr, o
     );
     await confTx.wait();
     confirmed += 1n;
+    lastSigner = signer;
     console.log(`>>> Confirmed (${confirmed}/${required}) (tx: ${confTx.hash})`);
   }
 
   if (confirmed >= required) {
-    console.log(`>>> Quorum reached (${confirmed}/${required}). Executing txIndex=${txIndex}...`);
+    const executor =
+      ownerSigners.find((s) => s.address.toLowerCase() !== lastSigner.address.toLowerCase()) ||
+      proposer;
+    console.log(`>>> Quorum reached (${confirmed}/${required}). Executing txIndex=${txIndex} as ${executor.address}...`);
     const execTx = await sendWithRetry(() =>
-      multiSig.connect(proposer).executeTransaction(txIndex)
+      multiSig.connect(executor).executeTransaction(txIndex)
     );
     await execTx.wait();
     console.log(`>>> Executed ${description}! (tx: ${execTx.hash})`);
