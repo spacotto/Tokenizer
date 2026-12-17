@@ -5,7 +5,7 @@
 SHELL		:= /bin/bash
 ENV		:= .env
 ENV_EXAMPLE	:= .env.example
-NETWORK		:= sepolia
+NETWORK		?= sepolia
 
 # Constructor arguments, needed to verify the contract on Etherscan
 # Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=1000000] [CAP=2000000]
@@ -13,6 +13,17 @@ ADDRESS		?=
 OWNER		?=
 SUPPLY		?= 1000000
 CAP		?= 2000000
+
+# MultiSig interaction arguments (defaults to deployed Sepolia addresses)
+# Set STEP=1 on mint/pause/unpause/transfer to submit without auto-confirm/execute
+TOKEN		?=
+MULTISIG	?=
+TO		?=
+AMOUNT		?=
+NEW_OWNER	?=
+TX		?=
+SIGNER		?=
+STEP		?= 0
 
 # ------------------------------------------------------------
 #  General Variables
@@ -42,7 +53,9 @@ WHITE    := $(shell printf '\033[1;97m')
 #  RULES
 # ============================================================
 
-.PHONY: all install env compile test test-cov node deploy-local deploy verify verify-multisig check-env clean fclean re help
+.PHONY: all install env compile test test-cov node deploy-local deploy verify verify-multisig \
+	mint pause unpause transfer ms-confirm ms-revoke ms-execute ms-status \
+	check-env clean fclean re help
 
 # ------------------------------------------------------------
 #  all — Default target: install, compile and test
@@ -164,6 +177,61 @@ verify-multisig: check-env
 	@$(ECHO) ">>> $(GREEN)MultiSig42 verification completed.$(RESET)"
 
 # ------------------------------------------------------------
+#  MultiSig governance helpers (owner-only Freya42 functions)
+# ------------------------------------------------------------
+
+MS_RUN = $(if $(PRIVATE_KEY),PRIVATE_KEY="$(PRIVATE_KEY)") \
+	$(if $(PRIVATE_KEY_2),PRIVATE_KEY_2="$(PRIVATE_KEY_2)") \
+	$(if $(PRIVATE_KEY_3),PRIVATE_KEY_3="$(PRIVATE_KEY_3)") \
+	$(if $(SEPOLIA_RPC_URL),SEPOLIA_RPC_URL="$(SEPOLIA_RPC_URL)") \
+	MS_TOKEN="$(TOKEN)" MS_MULTISIG="$(MULTISIG)" MS_SIGNER="$(SIGNER)" MS_STEP="$(STEP)" \
+	$(NPX) hardhat run deployment/multisig.js --network $(NETWORK)
+
+mint:
+	@if [ -z "$(TO)" ] || [ -z "$(AMOUNT)" ]; then \
+		$(ECHO) ">>> $(RED)Usage: make mint TO=0x... AMOUNT=100 [STEP=1] [NETWORK=sepolia]$(RESET)"; \
+		exit 1; \
+	fi
+	@MS_ACTION=mint MS_TO="$(TO)" MS_AMOUNT="$(AMOUNT)" $(MS_RUN)
+
+pause:
+	@MS_ACTION=pause $(MS_RUN)
+
+unpause:
+	@MS_ACTION=unpause $(MS_RUN)
+
+transfer:
+	@if [ -z "$(NEW_OWNER)" ]; then \
+		$(ECHO) ">>> $(RED)Usage: make transfer NEW_OWNER=0x... [STEP=1] [NETWORK=sepolia]$(RESET)"; \
+		exit 1; \
+	fi
+	@MS_ACTION=transfer MS_NEW_OWNER="$(NEW_OWNER)" $(MS_RUN)
+
+ms-confirm:
+	@if [ -z "$(TX)" ]; then \
+		$(ECHO) ">>> $(RED)Usage: make ms-confirm TX=0 [SIGNER=2] [NETWORK=sepolia]$(RESET)"; \
+		exit 1; \
+	fi
+	@MS_ACTION=confirm MS_TX="$(TX)" $(MS_RUN)
+
+ms-revoke:
+	@if [ -z "$(TX)" ]; then \
+		$(ECHO) ">>> $(RED)Usage: make ms-revoke TX=0 [SIGNER=1] [NETWORK=sepolia]$(RESET)"; \
+		exit 1; \
+	fi
+	@MS_ACTION=revoke MS_TX="$(TX)" $(MS_RUN)
+
+ms-execute:
+	@if [ -z "$(TX)" ]; then \
+		$(ECHO) ">>> $(RED)Usage: make ms-execute TX=0 [SIGNER=1] [NETWORK=sepolia]$(RESET)"; \
+		exit 1; \
+	fi
+	@MS_ACTION=execute MS_TX="$(TX)" $(MS_RUN)
+
+ms-status:
+	@MS_ACTION=status $(MS_RUN)
+
+# ------------------------------------------------------------
 #  clean — Remove Hardhat build artifacts
 # ------------------------------------------------------------
 
@@ -194,21 +262,35 @@ re: fclean all
 
 help:
 	@$(ECHO) ""
-	@$(ECHO) " $(CYAN)AVAILABLE RULES$(RESET)"
+	@$(ECHO) " $(CYAN)GENERAL RULES$(RESET)"
 	@$(ECHO) ""
-	@$(ECHO) "     $(CYAN)all$(RESET)            Install dependencies, create .env, compile and test"
-	@$(ECHO) "     $(CYAN)install$(RESET)        Install npm dependencies"
-	@$(ECHO) "     $(CYAN)env$(RESET)            Create .env from .env.example if missing"
-	@$(ECHO) "     $(CYAN)compile$(RESET)        Compile the smart contracts in code/"
-	@$(ECHO) "     $(CYAN)test$(RESET)           Run the contract test suite"
-	@$(ECHO) "     $(CYAN)test-cov$(RESET)       Run tests with Solidity coverage report"
-	@$(ECHO) "     $(CYAN)node$(RESET)           Start a local Hardhat blockchain"
-	@$(ECHO) "     $(CYAN)deploy-local$(RESET)   Deploy to the local node (needs 'make node')"
-	@$(ECHO) "     $(CYAN)deploy$(RESET)         Check .env, compile, test, deploy to Sepolia Testnet"
-	@$(ECHO) "     $(CYAN)verify$(RESET)         Verify Freya42 on Blockscout: ADDRESS=0x... OWNER=0x... [SUPPLY=n] [CAP=n]"
-	@$(ECHO) "     $(CYAN)verify-multisig$(RESET) Verify MultiSig42 on Blockscout: ADDRESS=0x... (uses MULTISIG_* in .env)"
-	@$(ECHO) "     $(CYAN)clean$(RESET)          Remove build artifacts and coverage output"
-	@$(ECHO) "     $(CYAN)fclean$(RESET)         clean + remove node_modules (keeps .env)"
-	@$(ECHO) "     $(CYAN)re$(RESET)             Full clean and rebuild"
-	@$(ECHO) "     $(CYAN)help$(RESET)           Show available rules"
+	@$(ECHO) "     $(CYAN)all$(RESET)            	Install dependencies, create .env, compile and test"
+	@$(ECHO) "     $(CYAN)install$(RESET)        	Install npm dependencies"
+	@$(ECHO) "     $(CYAN)env$(RESET)            	Create .env from .env.example if missing"
+	@$(ECHO) "     $(CYAN)clean$(RESET)          	Remove build artifacts and coverage output"
+	@$(ECHO) "     $(CYAN)fclean$(RESET)         	clean + remove node_modules (keeps .env)"
+	@$(ECHO) "     $(CYAN)re$(RESET)             	Full clean and rebuild"
+	@$(ECHO) "     $(CYAN)help$(RESET)           	Show available rules"
+	@$(ECHO) ""
+	@$(ECHO) " $(CYAN)TOKEN RULES$(RESET)"
+	@$(ECHO) ""
+	@$(ECHO) "     $(CYAN)compile$(RESET)        	Compile the smart contracts in code/"
+	@$(ECHO) "     $(CYAN)test$(RESET)           	Run the contract test suite"
+	@$(ECHO) "     $(CYAN)test-cov$(RESET)       	Run tests with Solidity coverage report"
+	@$(ECHO) "     $(CYAN)node$(RESET)           	Start a local Hardhat blockchain"
+	@$(ECHO) "     $(CYAN)deploy-local$(RESET)   	Deploy to the local node (needs 'make node')"
+	@$(ECHO) "     $(CYAN)deploy$(RESET)         	Check .env, compile, test, deploy to Sepolia Testnet"
+	@$(ECHO) "     $(CYAN)verify$(RESET)         	Verify Freya42 on Blockscout: ADDRESS=0x... OWNER=0x... [SUPPLY=n] [CAP=n]"
+	@$(ECHO) "     $(CYAN)verify-multisig$(RESET) 	Verify MultiSig42 on Blockscout: ADDRESS=0x... (uses MULTISIG_* in .env)"
+	@$(ECHO) ""
+	@$(ECHO) " $(CYAN)MULTISIG RULES (owner-only Freya42 actions; add STEP=1 to submit only)$(RESET)"
+	@$(ECHO) ""
+	@$(ECHO) "     $(CYAN)mint$(RESET)           	Mint tokens: TO=0x... AMOUNT=100"
+	@$(ECHO) "     $(CYAN)pause$(RESET)          	Pause token transfers and minting"
+	@$(ECHO) "     $(CYAN)unpause$(RESET)        	Unpause token transfers and minting"
+	@$(ECHO) "     $(CYAN)transfer$(RESET)		Transfer ownership: NEW_OWNER=0x..."
+	@$(ECHO) "     $(CYAN)ms-confirm$(RESET)     	Confirm pending tx: TX=0 [SIGNER=1|2|3|0x...]"
+	@$(ECHO) "     $(CYAN)ms-revoke$(RESET)      	Revoke confirmation: TX=0 [SIGNER=1|2|3|0x...]"
+	@$(ECHO) "     $(CYAN)ms-execute$(RESET)     	Execute confirmed tx: TX=0 [SIGNER=1|2|3|0x...]"
+	@$(ECHO) "     $(CYAN)ms-status$(RESET)      	Show Freya42 & MultiSig42 state and transactions"
 	@$(ECHO) ""
