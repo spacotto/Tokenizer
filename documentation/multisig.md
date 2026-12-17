@@ -67,7 +67,7 @@ When `Freya42` ownership is assigned to `MultiSig42`:
    ```javascript
    await multiSig.submitTransaction(freya42Address, 0, data);
    ```
-3. Co-owners review the transaction index on Sepolia Etherscan and confirm:
+3. Co-owners review the transaction index on Sepolia Blockscout and confirm:
    ```javascript
    await multiSig.connect(owner2).confirmTransaction(txIndex);
    ```
@@ -94,6 +94,13 @@ To inspect `MultiSig42` on [Sepolia Blockscout](https://eth-sepolia.blockscout.c
    - **Contract → Code**: view the verified `MultiSig42.sol` source code.
    - **Contract → Read Contract**: inspect `getOwners` (authorized signers), `numConfirmationsRequired` (quorum threshold), `getTransactionCount`, and `getTransaction`.
    - **Contract → Write Contract**: connect a signer wallet in MetaMask to call `submitTransaction`, `confirmTransaction`, `revokeConfirmation`, or `executeTransaction`.
+4. **Verify the ownership transfer history (optional):**
+   On Blockscout, `Freya42`'s `/token/` page only displays token-specific tabs (`Token transfers`, `Holders`, `Contract`). To view its transaction and event history, open the **address** page instead (click the contract address in the header or replace `/token/` with `/address/`):
+   ```
+   https://eth-sepolia.blockscout.com/address/<Freya42_address>
+   ```
+   - **Transactions**: locate the `transferOwnership` call immediately after contract creation (you can also open it to inspect its logs).
+   - **Logs**: find the `OwnershipTransferred` event where `previousOwner` is the deployer address and `newOwner` is `<MultiSig42_address>` (the first `OwnershipTransferred` event is from `0x000…000` at deployment).
 
 > [!NOTE]
 > Each contract must be verified separately on the explorer. If `MultiSig42.sol` does not appear under **Contract → Code**, run:

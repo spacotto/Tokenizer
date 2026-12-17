@@ -65,7 +65,7 @@ considered:
   and OpenZeppelin libraries used in production Ethereum work natively out of the box.
 - **Sepolia ETH is free** via PoW / developer faucets with **no mainnet balance required**, so no
   real money is ever involved, as required by the subject.
-- **Sepolia Etherscan** provides a public explorer with full contract verification, where the
+- **Sepolia Blockscout** provides a public explorer with full contract verification, where the
   token's name, ticker, supply, and MultiSig ownership are publicly visible and interactive.
 
 ### Token standard: ERC-20
