@@ -29,6 +29,7 @@ struct Transaction {
 * `address[] public owners`: Array of all authorized signer accounts.
 * `mapping(address => bool) public isOwner`: Constant-time membership check.
 * `uint256 public numConfirmationsRequired`: The quorum threshold ($M$).
+* `Transaction[] public transactions`: Array of all submitted transaction proposals.
 * `mapping(uint256 => mapping(address => bool)) public isConfirmed`: Tracks which owners have confirmed which transaction proposals.
 
 ## Transaction Lifecycle
@@ -63,12 +64,13 @@ When `Freya42` ownership is assigned to `MultiSig42`:
    ```javascript
    const data = freya42.interface.encodeFunctionData("mint", [recipientAddress, mintAmount]);
    ```
-2. The owner submits the proposal to MultiSig:
+2. The owner submits the proposal to MultiSig (note: `submitTransaction` starts with `0` confirmations and does **not** auto-confirm):
    ```javascript
    await multiSig.submitTransaction(freya42Address, 0, data);
    ```
-3. Co-owners review the transaction index on Sepolia Blockscout and confirm:
+3. Owners review the transaction index and confirm until the quorum threshold $M$ is met (for example, `owner1` and `owner2` on a 2-of-3 multisig):
    ```javascript
+   await multiSig.connect(owner1).confirmTransaction(txIndex);
    await multiSig.connect(owner2).confirmTransaction(txIndex);
    ```
 4. Once quorum is satisfied, execution is triggered:
@@ -76,6 +78,25 @@ When `Freya42` ownership is assigned to `MultiSig42`:
    await multiSig.executeTransaction(txIndex);
    ```
    `MultiSig42` calls `Freya42.mint(...)` as the authorized contract owner.
+
+### CLI Shortcuts via `Makefile`
+
+The root `Makefile` wraps [`deployment/multisig.js`](../deployment/multisig.js) for common owner-only actions on Sepolia (defaults to the deployed contract addresses; pass `NETWORK=localhost TOKEN=0x...` for local testing):
+
+```bash
+make ms-status                                  # inspect Freya42 & MultiSig42 state and queued transactions
+make mint TO=0x... AMOUNT=100                   # submit, auto-confirm with configured keys, execute if quorum met
+make pause                                      # pause token transfers and minting
+make unpause                                    # unpause token transfers and minting
+make transfer NEW_OWNER=0x...                   # propose transferOwnership(newOwner)
+
+# Add STEP=1 to any command above to submit without auto-confirming/executing, then run step-by-step:
+make ms-confirm TX=0 [SIGNER=2]                 # confirm pending transaction
+make ms-revoke TX=0 [SIGNER=1]                  # revoke your confirmation
+make ms-execute TX=0 [SIGNER=1]                 # execute once quorum is reached
+```
+
+Additional signer keys can be configured in `.env` via `PRIVATE_KEY_2` (or passed inline, e.g. `PRIVATE_KEY_2=0x...`).
 
 ## Viewing MultiSig42 on the Explorer
 

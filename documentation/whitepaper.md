@@ -27,7 +27,7 @@ To prevent unchecked dilution and arbitrary inflation, the token defines an immu
 
 ### Emergency Protection (`Pausable`)
 In the event of critical external vulnerabilities, migration events, or security audits, the contract includes a state-level pause mechanism:
-* While paused, standard token transfers (`transfer`, `transferFrom`), mints, and burns are reverted (`EnforcedPause`).
+* While paused, standard token transfers (`transfer`, `transferFrom`) and mints are reverted (`EnforcedPause`).
 * The contract can be unpaused once standard operating conditions are restored.
 
 ### Multi-Signature Governance (`MultiSig42`)

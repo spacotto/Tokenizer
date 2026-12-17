@@ -1,6 +1,6 @@
 # Functions and Usage Guide
 
-This document details the functions available in **Freya42** (`F42`) and provides instructions for interacting with the contract using Sepolia Etherscan and Web3 wallets.
+This document details the functions available in **Freya42** (`F42`) and provides instructions for interacting with the contract using Sepolia Blockscout and Web3 wallets.
 
 ## Public ERC-20 Read Functions (State Inquiries)
 
@@ -53,6 +53,12 @@ Restores normal token transfers and minting.
 
 ### `transferOwnership(address newOwner)`
 Transfers administrative ownership to `newOwner` (e.g. to `MultiSig42`).
+
+### `renounceOwnership()`
+Inherited from OpenZeppelin `Ownable`. Permanently sets `owner()` to `address(0)`, irrevocably locking all `onlyOwner` functions.
+
+> [!NOTE]
+> Once ownership is transferred to `MultiSig42`, privileged functions must be proposed, confirmed, and executed through the multisig contract (see [`multisig.md`](multisig.md) for the workflow and `Makefile` shortcuts).
 
 ## Interacting via Sepolia Blockscout
 

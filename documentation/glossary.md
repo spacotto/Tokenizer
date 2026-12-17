@@ -14,7 +14,7 @@ The primary goal of **Tokenizer** is to provide an end-to-end, practical introdu
 3. **Security, Ownership & Governance:** Understanding access control in decentralized environments:
    - Implementing restricted privileges (`Ownable`, `Pausable`, and capped supply bounds).
    - Securing administrative powers behind a multi-signature consensus mechanism (**MultiSig**), eliminating single points of failure.
-4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**Sepolia Etherscan**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
+4. **Transparency & Explorer Verification:** Publishing and verifying source code on a public blockchain explorer (**Sepolia Blockscout**), allowing anyone to audit the bytecode, read state variables, and interact with the contract directly via a Web3 wallet.
 
 ## Core Blockchain Concepts
 
@@ -92,10 +92,10 @@ Because smart contracts cannot automatically withdraw tokens from a user's walle
 A developer service that dispenses free testnet cryptocurrency (such as Sepolia ETH) used exclusively to pay gas fees during development and testing on testnets.
 
 ### Blockchain Explorer
-A web-based interface (e.g., BscScan, Etherscan) that allows anyone to inspect blocks, transactions, wallet addresses, token transfers, and verified smart contract source code in real time.
+A web-based interface (e.g., Blockscout, Etherscan, BscScan) that allows anyone to inspect blocks, transactions, wallet addresses, token transfers, and verified smart contract source code in real time.
 
 ### Hardhat
-A developer development environment for EVM software. It provides a local Ethereum network for automated testing, compilation, deployment scripting, and automated contract source verification plugins.
+A development environment for EVM software. It provides a local Ethereum network for automated testing, compilation, deployment scripting, and automated contract source verification plugins.
 
 ### MultiSig (Multi-Signature)
 A smart contract wallet or access controller requiring $M$ out of $N$ authorized owners to sign and approve a transaction before it can be executed. This prevents single-point-of-failure vulnerabilities for critical administrative operations (such as token minting or pausing).

@@ -7,7 +7,7 @@ ENV		:= .env
 ENV_EXAMPLE	:= .env.example
 NETWORK		?= sepolia
 
-# Constructor arguments, needed to verify the contract on Etherscan
+# Constructor arguments, needed to verify the contract on Sepolia Blockscout
 # Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=1000000] [CAP=2000000]
 ADDRESS		?=
 OWNER		?=
@@ -147,27 +147,27 @@ check-env:
 
 deploy: check-env compile test
 	@$(ECHO) ">>> $(YELLOW)Deploying to $(NETWORK)...$(RESET)"
-	@$(NPM) run --silent deploy:testnet
+	@$(NPX) hardhat run deployment/deploy.js --network $(NETWORK)
 	@$(ECHO) ">>> $(GREEN)Deployment completed.$(RESET)"
 
 # ------------------------------------------------------------
-#  verify — Verify the deployed contract on Sepolia Etherscan
+#  verify — Verify the deployed contract on Sepolia Blockscout
 # ------------------------------------------------------------
 
-verify: check-env
+verify:
 	@if [ -z "$(ADDRESS)" ] || [ -z "$(OWNER)" ]; then \
 		$(ECHO) ">>> $(RED)Usage: make verify ADDRESS=0x... OWNER=0x... [SUPPLY=$(SUPPLY)] [CAP=$(CAP)]$(RESET)"; \
 		exit 1; \
 	fi
 	@$(ECHO) ">>> $(YELLOW)Verifying $(ADDRESS) on $(NETWORK)...$(RESET)"
-	@$(NPM) run --silent verify:testnet -- $(ADDRESS) $(OWNER) $(SUPPLY) $(CAP)
+	@$(NPX) hardhat verify --network $(NETWORK) $(ADDRESS) $(OWNER) $(SUPPLY) $(CAP)
 	@$(ECHO) ">>> $(GREEN)Verification completed.$(RESET)"
 
 # ------------------------------------------------------------
-#  verify-multisig — Verify MultiSig42 on Sepolia Etherscan
+#  verify-multisig — Verify MultiSig42 on Sepolia Blockscout
 # ------------------------------------------------------------
 
-verify-multisig: check-env
+verify-multisig:
 	@if [ -z "$(ADDRESS)" ]; then \
 		$(ECHO) ">>> $(RED)Usage: make verify-multisig ADDRESS=0x...$(RESET)"; \
 		exit 1; \
@@ -205,7 +205,7 @@ transfer:
 		$(ECHO) ">>> $(RED)Usage: make transfer NEW_OWNER=0x... [STEP=1] [NETWORK=sepolia]$(RESET)"; \
 		exit 1; \
 	fi
-	@MS_ACTION=transfer MS_NEW_OWNER="$(NEW_OWNER)" $(MS_RUN)
+	@MS_ACTION=transfer-ownership MS_NEW_OWNER="$(NEW_OWNER)" $(MS_RUN)
 
 ms-confirm:
 	@if [ -z "$(TX)" ]; then \

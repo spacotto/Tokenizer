@@ -95,7 +95,7 @@ compatibility with wallets, explorers, and DApps.
 ### Contract library: OpenZeppelin Contracts
 
 Instead of writing the ERC-20 logic from scratch, the token **inherits audited, battle-tested
-implementations** from OpenZeppelin (`ERC20`, `Ownable`). This reduces the attack surface and
+implementations** from OpenZeppelin (`ERC20`, `ERC20Capped`, `ERC20Pausable`, `Ownable`). This reduces the attack surface and
 keeps our code focused on the project-specific logic.
 
 ### Wallet and explorer: MetaMask and Sepolia Blockscout
@@ -108,7 +108,7 @@ keeps our code focused on the project-specific logic.
 ### Security choices
 
 - **Ownership** via OpenZeppelin `Ownable`: privileged functions are restricted to the owner.
-- **No secrets in the repository**: the private key and API key are read from a git-ignored
+- **No secrets in the repository**: private keys are read from a git-ignored
   `.env` file (see `.env.example`).
 - Details are documented in [`documentation/`](documentation/README.md).
 

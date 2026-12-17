@@ -29,6 +29,7 @@ The tooling lives in [`deployment/`](../deployment/) and is driven by Hardhat an
 2. Fill in `.env` (created from `.env.example`):
    ```
    PRIVATE_KEY=<testnet account private key>
+   # PRIVATE_KEY_2=<optional second MultiSig signer private key for Makefile auto-confirmation>
    SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
    MULTISIG_OWNERS=0xOwner1,0xOwner2,0xOwner3
    MULTISIG_THRESHOLD=2
@@ -51,5 +52,5 @@ make deploy-local   # terminal 2: deploy to it
 ```
 
 > [!CAUTION]
-> No private key or API key may ever appear in clear text in the repository.
+> No private key or secret may ever appear in clear text in the repository.
 > `.env` is git-ignored; only `.env.example` (empty values) is committed.

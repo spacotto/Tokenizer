@@ -27,6 +27,7 @@ The token uses OpenZeppelin's standard `Ownable` pattern:
 | `pause()` | `onlyOwner` | Reverts if already paused | Freezes transfers in case an exploit or upstream incident occurs. |
 | `unpause()` | `onlyOwner` | Reverts if not paused | Restores network liquidity once security verified. |
 | `transferOwnership(newOwner)` | `onlyOwner` | Cannot transfer to `address(0)` | Allows transitioning to multisig governance. |
+| `renounceOwnership()` | `onlyOwner` | Irreversible; sets `owner()` to `address(0)` | Permanently disables all `onlyOwner` functions if ever needed. |
 
 ## Defense-in-Depth Supply Constraints
 
@@ -44,6 +45,6 @@ To eliminate the risk of a compromised private key:
 
 ## Secrets Management & Environment Security
 
-* **No Hardcoded Keys:** Neither private keys nor API keys are committed to the codebase.
+* **No Hardcoded Keys:** No private keys or secrets are committed to the codebase.
 * **Environment Isolation:** Hardhat reads credentials dynamically from `.env`, which is strictly ignored via `.gitignore`.
 * **Disposable Wallets:** Deployments use a dedicated, isolated testnet account containing only faucet-funded Sepolia ETH.
