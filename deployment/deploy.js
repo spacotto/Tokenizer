@@ -61,6 +61,35 @@ async function main() {
   const [deployer] = await ethers.getSigners();
   const { owners, threshold } = resolveMultiSigConfig(deployer.address);
 
+  // Track nonce explicitly so load-balanced public RPCs cannot return a stale
+  // nonce between back-to-back transactions (e.g. "nonce too low").
+  let nonce = await ethers.provider.getTransactionCount(deployer.address, "pending");
+
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  async function sendWithRetry(sendFn, maxAttempts = 8, delayMs = 4000) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        return await sendFn();
+      } catch (err) {
+        const msg = [
+          err.shortMessage,
+          err.message,
+          err.error && err.error.message,
+          err.info && err.info.error && err.info.error.message,
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        const retryable = msg.includes("in-flight transaction limit");
+        if (!retryable || attempt === maxAttempts) throw err;
+        console.log(
+          `    RPC still sees previous tx in-flight; retrying in ${delayMs / 1000}s (${attempt}/${maxAttempts - 1})...`
+        );
+        await sleep(delayMs);
+      }
+    }
+  }
+
   console.log("==================================================");
   console.log(` Network:          ${network.name} (Chain ID: ${network.config.chainId || "local"})`);
   console.log(` Deployer address: ${deployer.address}`);
@@ -71,7 +100,10 @@ async function main() {
   // 1. Deploy Freya42 (initial supply minted to deployer)
   console.log("\n>>> Deploying Freya42...");
   const Freya42 = await ethers.getContractFactory("Freya42");
-  const token = await Freya42.deploy(deployer.address, INITIAL_SUPPLY, MAX_CAP);
+  const tokenNonce = nonce++;
+  const token = await sendWithRetry(() =>
+    Freya42.deploy(deployer.address, INITIAL_SUPPLY, MAX_CAP, { nonce: tokenNonce })
+  );
   await token.waitForDeployment();
   const tokenAddress = await token.getAddress();
   console.log(`>>> Freya42 deployed to: ${tokenAddress}`);
@@ -79,14 +111,20 @@ async function main() {
   // 2. Deploy MultiSig42 (Bonus Governance)
   console.log("\n>>> Deploying MultiSig42 (Bonus)...");
   const MultiSig42 = await ethers.getContractFactory("MultiSig42");
-  const multiSig = await MultiSig42.deploy(owners, threshold);
+  const multiSigNonce = nonce++;
+  const multiSig = await sendWithRetry(() =>
+    MultiSig42.deploy(owners, threshold, { nonce: multiSigNonce })
+  );
   await multiSig.waitForDeployment();
   const multiSigAddress = await multiSig.getAddress();
   console.log(`>>> MultiSig42 deployed to: ${multiSigAddress}`);
 
   // 3. Transfer Freya42 ownership to MultiSig42
   console.log("\n>>> Transferring Freya42 ownership to MultiSig42...");
-  const transferTx = await token.transferOwnership(multiSigAddress);
+  const transferNonce = nonce++;
+  const transferTx = await sendWithRetry(() =>
+    token.transferOwnership(multiSigAddress, { nonce: transferNonce })
+  );
   await transferTx.wait();
   const currentOwner = await token.owner();
   console.log(`>>> Freya42 owner is now: ${currentOwner}`);
